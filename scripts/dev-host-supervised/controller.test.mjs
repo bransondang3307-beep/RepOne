@@ -210,3 +210,47 @@ test('failed journal write prevents launch; timeout leaves a durable active rese
   x=orchestration(); let saved; const save=x.io.append; x.io.append=(...args)=>{saved=save(...args); return saved;}; x.io.launch=()=>({error:Error('timeout'),status:null});
   await assert.rejects(()=>runApproved(x.input,x.io)); assert.equal(saved.state.active.action,'fix'); assert.equal(saved.state.tasks[0].rounds,1); assert.ok(!x.events.includes('finished'));
 });
+
+test('review waits for successful exact-head CI, including stale and incomplete evidence',()=>{
+  const mutations = [a=>a[2]=[],a=>a[2][0].head_sha='b'.repeat(40),a=>a[3].pop(),
+    a=>a[2][0].status='in_progress',a=>a[3][0].check_suite.id=99,a=>a[3].push({...a[3][0]})];
+  for (const mutate of mutations) {
+    const args=setup(), evidence=ci(); mutate(evidence);
+    args[3].review={status:'missing',findings:[]};
+    args[3].ciGreen=completeCI(...evidence); args[3].ciFailing=failedCI(...evidence);
+    assert.equal(decide(...args),'waiting');
+  }
+});
+
+test('failed CI routes to bounded fixes without waiting for a first review',()=>{
+  for (const local of [0,1,2]) for (const remote of [0,1,2]) {
+    const [c,s,t,f]=setup(); s.tasks[0].rounds=local; f.rounds=remote;
+    f.review={status:'missing',findings:[]}; f.ciGreen=false; f.ciFailing=true;
+    assert.equal(decide(c,s,t,f),Math.max(local,remote)>=2?'blocked':'fix');
+  }
+});
+
+test('CI failure never overrides pending review or current-head owner escalation',()=>{
+  const args=setup(), f=args[3]; f.ciGreen=false; f.ciFailing=true;
+  f.review.status='pending'; assert.equal(decide(...args),'waiting');
+  f.review.status='reviewed'; f.review.findings=[{priority:'P2',reply:'needs-owner'}];
+  assert.equal(decide(...args),'blocked');
+});
+
+test('review findings wait for pending CI and a successful retry allows review once',()=>{
+  const [c,s,t,f]=setup(); f.review.findings=[{priority:'P1',reply:null}]; f.ciGreen=false;
+  assert.equal(decide(c,s,t,f),'waiting');
+  f.review={status:'missing',findings:[]}; f.ciGreen=true;
+  assert.equal(decide(c,s,t,f),'review');
+  const next=finish(reserve(s,t,f,'review','approved'),true);
+  assert.equal(decide(c,next,t,f),'waiting');
+});
+
+test('CI changing after review approval prevents reservation and launch',async()=>{
+  for (const ciFailing of [false,true]) {
+    const x=orchestration(); x.input.action='review'; x.input.facts.review={status:'missing',findings:[]};
+    x.io.collect=async()=>({...x.input.facts,ciGreen:false,ciFailing});
+    await assert.rejects(()=>runApproved(x.input,x.io),/APPROVAL_STALE/);
+    assert.ok(!x.events.includes('reserved')); assert.ok(!x.events.includes('launch'));
+  }
+});

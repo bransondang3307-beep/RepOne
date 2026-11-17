@@ -58,3 +58,13 @@ Multi-project scheduling, remote dispatch, new billing methods and conditional a
 Focused tests cover gate failures, two-round reservations, state identity, corruption, lock/binding conflicts,
 authentication settings, approval refusal and stale evidence, durable-before-launch ordering and timeout recovery.
 All launching tests use fakes. See the handoff and PR for exact executed results and rollout blockers.
+
+## Owner-directed refinement — 2026-11-16
+
+Reuse established orchestration-skill patterns through a bounded task brief and evidence-based
+handoff, rather than adding a second runner. See
+[the source assessment](../automation/orchestration-skill-reuse.md).
+Before offering a local Codex review, require current-head CI success. A known CI failure may
+offer a supervised Claude fix within the existing cap even without a first review. Pending
+reviews and current-head owner disputes remain gates. CI is rechecked after interactive approval.
+This refines decision 5 without changing roles, launch authority, billing, integrations or activation.

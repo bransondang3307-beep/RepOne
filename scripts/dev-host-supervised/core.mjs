@@ -80,11 +80,14 @@ export function decide(c, state, task, facts) {
   const review = facts.review;
   if (review.status === 'pending') return 'waiting';
   const atHead = review.status === 'reviewed' && review.reviewedCommit === p.head.sha;
-  if (!atHead) return entry.lastReview === p.head.sha ? 'waiting' : 'review';
-  if (review.findings.some(f => f.reply === 'needs-owner' || (['P0','P1'].includes(f.priority) && f.reply === 'not-changed'))) return 'blocked';
-  const fixes = review.findings.some(f => ['P0','P1'].includes(f.priority) || (f.priority === 'P2' && f.reply === null));
-  if (fixes || facts.ciFailing) return rounds >= 2 ? 'blocked' : 'fix';
+  if (atHead && review.findings.some(f => f.reply === 'needs-owner' || (['P0','P1'].includes(f.priority) && f.reply === 'not-changed'))) return 'blocked';
+  // Repair known CI failures within the same budget, even before the first review.
+  // Pending reviews and current-head disputes above still prevent another session.
+  if (facts.ciFailing) return rounds >= 2 ? 'blocked' : 'fix';
   if (!facts.ciGreen) return 'waiting';
+  if (!atHead) return entry.lastReview === p.head.sha ? 'waiting' : 'review';
+  const fixes = review.findings.some(f => ['P0','P1'].includes(f.priority) || (f.priority === 'P2' && f.reply === null));
+  if (fixes) return rounds >= 2 ? 'blocked' : 'fix';
   return 'owner-merge-decision';
 }
 

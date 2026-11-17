@@ -150,3 +150,16 @@ CLI flags checked against [Codex commands](https://learn.chatgpt.com/docs/develo
 [Codex configuration](https://learn.chatgpt.com/docs/config-file/config-reference), and
 [Claude Code CLI reference](https://code.claude.com/docs/en/cli-reference). An actual owner subscription session
 and native CLI compatibility remain rollout checks; tests never invoke a paid API or a real agent.
+
+## Reusable task handoff skill
+
+For an owner-approved task, ask the agent to read
+[repone-handoff](../../.agents/skills/repone-handoff/SKILL.md) and prepare its bounded brief.
+It reuses this controller, queue and journal; it installs no runner and authorizes no launch.
+The [reuse assessment](orchestration-skill-reuse.md) records upstream sources and omitted behavior.
+
+The local sequence is Claude implementation/fix, successful current-head CI, then Codex review.
+Pending or incomplete CI waits. Known CI failure may offer a Claude fix before a first review,
+using the same two-round budget. Pending reviews still wait; current-head owner escalations
+still block. Evidence is refreshed after approval, including CI. The existing GitHub review-on-open
+integration may independently run alongside CI; this controller does not change its settings.

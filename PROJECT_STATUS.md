@@ -8,10 +8,10 @@
 
 | | |
 |---|---|
-| **Last updated** | 2026-11-09 by Claude Code: the status of its later 2026-11-09 merges (PRs #39, #41, #42) under the owner's standing merge authorization; RO-008 done. PR #40 merged into PR #35's branch, and #35 refreshed against `main` |
-| **`main` at** | `96862d3` — "Merge PR #42: RO-008 — architecture §6 ownership aligned with AGENTS.md §2; routes live in apps/mobile/app/ (docs only)" |
-| **CI on `main`** | GitHub Actions `CI` on every push and PR: Linux `verify` (boundaries, workflow policy, typecheck, tests) and a Windows job (boundary checker + script tests); handoff check on PRs. Last run on `main`: [42568366149](https://github.com/bransondang3307-beep/RepOne/actions/runs/42568366149) on `96862d3` — Linux ✅, Windows ✅ (the handoff check runs on PRs only) |
-| **Current phase** | Sprint 1. Milestones 1 and 2 are done. **Milestone 3 (RO-013) is in progress:** part 1 (the workout domain) is merged, with ADR 0010 Accepted; part 2 (SQLite, PR #35) waits for the owner's device check. **Milestone 4 (RO-014):** the plan is merged, with its owner decisions approved; PR 4.1 is prepared as a draft. **RO-029:** the protocol, codec and firmware are merged (ADR 0008 Proposed); the iPhone BLE adapter (PR #28) is parked. The owner's iPhone checks (PRs #29, #30, #35) are deferred. Sprint 2 **not started**. |
+| **Last updated** | 2026-12-29 by Claude Code: the Milestone 3/4 merges the owner directed on 2026-12-29 without the deferred iPhone checks (PRs #29, #30, #35, #37, #45, #46, #47); RO-013, RO-014, RO-028, RO-030 and RO-031 done; PR #24 closed as superseded |
+| **`main` at** | `11967e6` — "Merge PR #47: RO-014 PR 4.3 — Today's workout cards and History's workouts" |
+| **CI on `main`** | GitHub Actions `CI` on every push and PR: Linux `verify` (boundaries, workflow policy, typecheck, tests) and a Windows job (boundary checker + script tests); handoff check on PRs. Last run on `main`: [52510855446](https://github.com/bransondang3307-beep/RepOne/actions/runs/52510855446) on `11967e6` — Linux ✅, Windows ✅ (the handoff check runs on PRs only) |
+| **Current phase** | Sprint 1 close-out. **Milestones 1–4 are done.** Milestones 3 and 4, Expo SDK 58 and the redesign merged on 2026-12-29 at the owner's direction **without** the planned iPhone checks (redesign, v1 → v2 database upgrade, Milestone 4 acceptance), which are still owed. **Milestone 5 (RO-015)** is in progress: PR 5.1 is #49; PR 5.2 is Codex's independent review, started by the owner. **RO-029:** protocol, codec and firmware merged (ADR 0008 Proposed); the iPhone BLE adapter (PR #28) is parked. Sprint 2 **not started**. |
 | **Hardware** | No real sensor connected to the software yet (source of truth §2). All rep data is simulated. The protocol, codec and Uno USB firmware are merged, but **compiled and host-tested only**: nothing has been flashed, and the MPU-6050 and a BLE-capable board are not physically verified or selected. |
 | **AI cost** | **$0 additional AI API spending** (owner rule, ADR 0005): subscriptions only, no AI API keys or paid AI services; enforced in CI by `npm run check:workflows` |
 
@@ -44,8 +44,13 @@
 | 2026-11-09 | [PR #39](https://github.com/bransondang3307-beep/RepOne/pull/39) | `f16f914` | Status closeout of the 2026-11-08 merges (docs; RO-025 recorded **done**) | [42565900173](https://github.com/bransondang3307-beep/RepOne/actions/runs/42565900173) ✅ |
 | 2026-11-09 | [PR #41](https://github.com/bransondang3307-beep/RepOne/pull/41) | `9664fc5` | **RO-029** firmware → decoder regression on whole streams (test only, **synthetic**; RO-029 stays `in-progress`) | [42567539063](https://github.com/bransondang3307-beep/RepOne/actions/runs/42567539063) ✅ |
 | 2026-11-09 | [PR #42](https://github.com/bransondang3307-beep/RepOne/pull/42) | `96862d3` | **RO-008** ownership table aligned with `AGENTS.md` §2; routes live in `apps/mobile/app/` (docs) — **done** | [42568366149](https://github.com/bransondang3307-beep/RepOne/actions/runs/42568366149) ✅ |
+| 2026-11-10 | [PR #44](https://github.com/bransondang3307-beep/RepOne/pull/44) | `4986606` | RO-034 development-host controller report (merged by its own session; recorded here as a fact of `main`) | [42675350110](https://github.com/bransondang3307-beep/RepOne/actions/runs/42675350110) ✅ |
+| 2026-11-10 | [PR #48](https://github.com/bransondang3307-beep/RepOne/pull/48) | `f64eedd` | **RO-015** Milestone 5 plan, owner decisions approved 2026-11-10 (docs; RO-015 stays open) | [42806191413](https://github.com/bransondang3307-beep/RepOne/actions/runs/42806191413) ✅ |
+| 2026-12-29 | 2026-12-29 | 2026-12-29 | 2026-12-29 | 2026-12-29 | [PR #45](https://github.com/bransondang3307-beep/RepOne/pull/45) | `acf25d8` | **RO-014** PR 1: `WorkoutController`, container wiring, unit and SQLite integration tests | [52508080751](https://github.com/bransondang3307-beep/RepOne/actions/runs/52508080751) ✅ |
+| 2026-12-29 | [PR #46](https://github.com/bransondang3307-beep/RepOne/pull/46) | `9e16416` | **RO-014** PR 4.2: workout flow UI (one owner-directed third fix round: Stop stays available when the set's recording link fails to save) | [52509984264](https://github.com/bransondang3307-beep/RepOne/actions/runs/52509984264) ✅ |
+| 2026-12-29 | [PR #47](https://github.com/bransondang3307-beep/RepOne/pull/47) | `11967e6` | **RO-014** PR 4.3: Today's workout cards and History's workouts — **RO-014 done** (owner-directed closeout; Milestone 4 acceptance on a phone not run) | [52510855446](https://github.com/bransondang3307-beep/RepOne/actions/runs/52510855446) ✅ |
 
-`TASKS.md` marks RO-003…RO-008, RO-011, RO-012, RO-019…RO-023, RO-025 and RO-027 `done`, with the evidence under each task.
+`TASKS.md` marks RO-003…RO-008, RO-011…RO-014, RO-019…RO-023, RO-025, RO-027, RO-028, RO-030 and RO-031 `done`, with the evidence under each task.
 - **RO-006** (assigned to Codex) and **RO-007** (assigned to the owner) were reconciled by Claude Code at the owner's
   request (2026-10-23), from the reviews and the device result recorded on PR #3. Under the rule merged with PR #19,
   such updates are an allowed exception (`AGENTS.md` §3 step 9).
@@ -186,7 +191,7 @@ merged milestone.
 
 | Item | Task | State | Next |
 |---|---|---|---|
-| Home and History content start under the translucent iOS title bar (owner, 2026-10-30) | **RO-028** | `todo`, P2 (code); fix in PR #24 | PR #30's redesign hides that header and covers the issue. PR #24 closes as superseded once #30 merges |
+| Home and History content start under the translucent iOS title bar (owner, 2026-10-30) | **RO-028** | **done** as superseded: PR #30 merged `4e24ff3`; PR #24 closed unmerged | Confirm on an iPhone with the owed redesign check |
 | Boundary-checker hardening: per-adapter infrastructure layers, index-only `application/` imports (RO-011 finding 2) | **RO-025** | **done**: PR #25, merged `15471f5` | None |
 | Ownership table in `docs/architecture.md` §6, and the `apps/mobile/AGENTS.md` routes note (RO-011 finding 4) | **RO-008** | **done**: PR #42, merged `96862d3` | Optional: `docs/agents/ANTIGRAVITY.md` step 3 still calls the routes note a discrepancy (outside RO-008's files) |
 | Record the `apps/` + `packages/` layout in source of truth §6? | RO-010 | `todo` | Owner decision (ChatGPT prepares) |
@@ -196,7 +201,7 @@ merged milestone.
 
 ## Open branches / PRs (not merged — not counted as done)
 
-Assessed 2026-11-09 against `main` @ `96862d3`.
+Assessed 2026-12-29 against `main` @ `11967e6`.
 
 | PR / branch | What it contributes | Gate | Recommended action |
 |---|---|---|---|
@@ -204,11 +209,12 @@ Assessed 2026-11-09 against `main` @ `96862d3`.
 | [PR #30](https://github.com/bransondang3307-beep/RepOne/pull/30) (`claude/RO-030-ui-redesign` @ `4f847cf`, includes #29) | The redesigned app: Today / Record / History, light and dark | The owner's iPhone check of `4f847cf` (deferred) | Merge after #29; then close PR #24 |
 | [PR #35](https://github.com/bransondang3307-beep/RepOne/pull/35) (`claude/RO-013-sqlite-persistence` @ `715a2a5`) | Milestone 3 part 2: SQLite migration v2, history queries, recording outcome. Includes PR #36's regression and PR #40's file-backed v1 → v2 upgrade test (merged into the branch at `6de90fb`; Codex clean at `35296b2`). Refreshed against `main` @ `9664fc5`, with docs conflicts only and app code unchanged; CI [42567954287](https://github.com/bransondang3307-beep/RepOne/actions/runs/42567954287) ✅ | The owner's upgrade check on candidate `da4493b` (deferred). The candidate's app code is unchanged | When the check passes, refresh against `main` (after #29 and #30), request a Codex review of that head, then merge |
 | [PR #37](https://github.com/bransondang3307-beep/RepOne/pull/37) (draft, `claude/RO-014-workout-controller` @ `fd1f674`, stacked on #35) | Milestone 4 PR 4.1: `WorkoutController` design, the T1–T4 implementation checklist, repeated actions, save failures, stale events, and recording startup kept off the mutation queue | PRs #29, #30 and #35 merged. Codex found no P0–P2 at `fd1f674` after its second and last fix round, CI [42566930432](https://github.com/bransondang3307-beep/RepOne/actions/runs/42566930432) ✅. It conflicts with #35's refreshed branch in the handoff index only | Retarget to `main` after #35 merges, refresh, then implement |
-| [PR #24](https://github.com/bransondang3307-beep/RepOne/pull/24) (`claude/RO-028-ios-header-inset` @ `6bb2514`) | RO-028's header-inset fix for the old screens | Superseded by #30 | Close once #30 merges |
+| [PR #49](https://github.com/bransondang3307-beep/RepOne/pull/49) (`claude/RO-015-pr1-docs-sprint1`) | Milestone 5 PR 5.1: docs describe `main`, the Sprint 1 summary, counts on `main` | A Codex review of its refreshed head (Codex was at its usage limit on 2026-12-29); CI ✅ | Merge when Codex reports no P0–P2 |
+| [PR #50](https://github.com/bransondang3307-beep/RepOne/pull/50) (RO-034 Phase 2, another session's) | Supervised local agent coordination | Codex left unresolved findings at `ef476dd` | Its owner session, or the owner |
 | [PR #28](https://github.com/bransondang3307-beep/RepOne/pull/28) (`claude/RO-029-ble-adapter` @ `da05347`) | RO-029 part 3: the iPhone BLE adapter | **Parked** at its fix-round limit, with an unresolved Codex finding (owner direction) | None until the owner decides |
 | [PR #31](https://github.com/bransondang3307-beep/RepOne/pull/31) (`claude/RO-032-pause-aware-rep-detection` @ `1c24f75`) | Pause-aware rep detection (ADR 0009) | **Parked** at its fix-round limit, with an unresolved Codex finding (owner direction) | None until the owner decides |
 | [PR #38](https://github.com/bransondang3307-beep/RepOne/pull/38) (`codex/RO-033-level-3-automation` @ `42784e2`, Codex) | A read-only PR coordination pilot | The owner's review, security pass and merge authorization | Owner |
-| `claude/RO-013-m3-phone-candidate` @ `da4493b` (no PR) | Phone build for the Milestone 3 upgrade check: PR #35 merged with PR #30's head | Kept for the owner's deferred check | Keep |
+| `claude/RO-013-m3-phone-candidate` @ `da4493b` (no PR) | A v2-database build from before the merges: run it **before** any `main` build on a phone that still has a v1 database, to repeat the owed upgrade check in order | Kept for the owed check | Keep |
 | `claude/RO-029-sdk58-integration` @ `0c089ce` (no PR) | The BLE stack merged with SDK 58 and the redesign; development-build candidate | Waits for PR #28 | Keep |
 | `claude/RO-029-acceptance-candidate` @ `23addb5` (no PR) | An earlier BLE candidate | Superseded by `0c089ce` | Owner may delete it |
 | `claude/RO-012-integration-candidate` @ `fe41d47` (no PR) | The candidate the owner tested on 2026-10-30 | No: `main` has the same code | Owner deletes it |
@@ -216,20 +222,17 @@ Assessed 2026-11-09 against `main` @ `96862d3`.
 | `claude/EXP-001-autofix-experiment` @ `9629bab` | [PR #18](https://github.com/bransondang3307-beep/RepOne/pull/18), the Auto-fix trigger experiment, **closed unmerged** | Kept as evidence (owner, 2026-10-23) | None |
 | `claude/RO-004-owner-decision` @ `15740e4` | [PR #2](https://github.com/bransondang3307-beep/RepOne/pull/2), closed unmerged as superseded by PR #19 | Kept as history | None |
 | `claude/RO-022-preview-{40d4a22,30e2dd3,6f48f1d,ro019}` | Temporary RO-022 CI previews | No | Owner deletes; harmless meanwhile |
-| Branches of merged or closed PRs, including PR #22 (closed 2026-10-31 as superseded by PR #21) and those of PRs #25, #26, #27, #33, #34, #36, #39, #40, #41 and #42 | Nothing beyond what merged | No | Owner may delete them; harmless meanwhile |
+| Branches of merged or closed PRs, including PR #22 (closed 2026-10-31 as superseded by PR #21), PR #24 (closed 2026-12-29 as superseded by PR #30) and those of PRs #25, #26, #27, #29, #30, #33, #34, #35, #36, #37, #39, #40, #41, #42, #45, #46 and #47 | Nothing beyond what merged | No | Owner may delete them; harmless meanwhile |
 
 ## Active milestone
 
 - **Milestones 1 and 2 are done** (closeouts on 2026-10-28 and 2026-10-31).
-- **Milestone 3 (RO-013) is in progress.**
-  - Part 1 (the workout domain) is merged (`b5a8538`); ADR 0010 is Accepted.
-  - Part 2 (SQLite, PR #35) has passed review and CI. It now also carries PR #40's file-backed upgrade test, and was
-    refreshed against `main` with CI green (`715a2a5`). It waits for the owner's upgrade check on candidate `da4493b`
-    (deferred).
-- **Milestone 4 (RO-014) is planned and ready.**
-  - The plan is merged (`7de56f6`), with its four decisions approved on 2026-11-08.
-  - PR 4.1 is prepared as draft #37.
-  - Coding starts after PRs #29, #30 and #35 merge.
+- **Milestones 3 and 4 are done** (owner-directed closeout, 2026-12-29).
+  - Milestone 3: the workout domain (`b5a8538`, ADR 0010 Accepted) and SQLite persistence (`9744a8c`).
+  - Milestone 4: `WorkoutController` (`fb4856f`, `acf25d8`), the workout flow (`9e16416`), Today and History
+    (`11967e6`). Expo SDK 58 (`12b1fba`) and the redesign (`4e24ff3`) merged first.
+  - **Not verified on a phone:** the owner directed these merges without the deferred iPhone checks. The v1 → v2
+    upgrade is covered by the file-backed test in CI only. All rep counts remain **simulated**.
 - **RO-029:**
   - The protocol, codec and firmware are merged (`75322ea`, `3dbc051`); ADR 0008 stays Proposed.
   - A firmware → decoder regression on whole streams is merged (`9664fc5`, **synthetic**). The firmware's
@@ -240,13 +243,15 @@ Assessed 2026-11-09 against `main` @ `96862d3`.
     - an IMU failure, its 2 s retry and the status packets.
   - The iPhone BLE adapter (PR #28) is parked.
   - Physical validation needs the hardware (RO-018) and a BLE-capable board.
-- **Milestone 5 (RO-015)** follows Milestone 4's acceptance and the owner's go-ahead.
+- **Milestone 5 (RO-015) is in progress:** PR 5.1 (#49) waits for a Codex review of its refreshed head; PR 5.2 is
+  Codex's independent review, which the owner starts with the plan's §6 prompt; PR 5.3 closes Sprint 1 after both.
 
 ## Blockers
 
 | Blocker | Blocks | Owner |
 |---|---|---|
-| The owner's iPhone checks are deferred: the redesign on `4f847cf`, then the SQLite upgrade on `da4493b` (that order: a v1 build refuses the upgraded v2 database) | Merging PRs #29, #30 and #35; Milestone 4 coding | Owner |
+| The owner's iPhone checks are owed (merged without them, 2026-12-29): the redesign, the v1 → v2 upgrade, the Milestone 4 flow | Any phone-tested claim for Milestones 3–4 | Owner |
+| Codex's independent Sprint 1 review (RO-015 PR 5.2) not started | Sprint 1 closeout (PR 5.3) | Owner starts it |
 | No real sensor data yet; the GY-521 / MPU-6050 is not physically verified (RO-018) | Any accuracy claim; detector tuning; physical validation of RO-029 | Owner (hardware) |
 | No BLE-capable board identified. The Uno R3 has no Bluetooth, and HC-05/HC-06/JDY-31 modules are Bluetooth Classic, which iPhone apps cannot use | A physical BLE link for RO-029 | Owner |
 | A BLE app needs a development build: a Mac with Xcode (free Apple ID), or EAS with a paid membership | Running RO-029's BLE adapter on the iPhone | Owner |
@@ -254,19 +259,11 @@ Assessed 2026-11-09 against `main` @ `96862d3`.
 
 ## Next steps (priority order — details in `TASKS.md`)
 
-1. **Owner, when ready:**
-   1. the redesign check on `4f847cf`;
-   2. then the SQLite upgrade check on `da4493b`.
-
-   Then PRs #29, #30 and #35 merge, and PR #24 closes as superseded.
-2. **Claude Code, after those merges:** Milestone 4 in three PRs, starting with PR 4.1 (#37).
-3. **Claude Code, meanwhile:** software work that avoids the held PRs.
-   - Merged into `main` on 2026-11-09: PR #41's boundary test and RO-008 (PR #42).
-   - Progress on open PRs, not done: PR #40's upgrade test is in #35's branch, and #37's last fix round is clean.
-     Both are listed under "Open branches / PRs".
-
-   Remaining Claude Code `todo` tasks touch code that #30 rewrites: RO-024's display names and RO-028, which #30
-   supersedes.
+1. **Codex:** review #49's refreshed head when its usage limit resets; Claude Code then merges it.
+2. **Owner:** start Codex's independent Sprint 1 review (RO-015 PR 5.2) with the prompt in the plan's §6.
+3. **Claude Code, after 5.1 and 5.2 merge:** the Sprint 1 closeout (PR 5.3): RO-015 `done`, Sprint 1 closed.
+   **Owner, when convenient:** run the owed iPhone checks on `main` (Today / Record / History, a workout end to end,
+   and the upgrade from a v1 install).
 4. **Owner:** decisions on the parked PRs #28 and #31, and on Codex's PR #38.
 5. **Owner, manual items this environment cannot do:**
    - delete `claude/RO-012-integration-candidate`, the `claude/RO-022-preview-*` branches and, optionally, merged
@@ -299,3 +296,4 @@ Assessed 2026-11-09 against `main` @ `96862d3`.
 | 2026-10-31 | Reflects `main` @ `f1df6b2`, the Milestone 2 closeout: PRs #21 and #14–#17 merged after the owner's iPhone check of candidate `fe41d47` (2026-10-30), with CI green on `main` after each. RO-012, RO-023 and RO-027 done; ADR 0007 Accepted. RO-028 (title-bar overlap) and RO-029 (BLE pipeline, owner priority) recorded; RO-013 plan added; duplicate PR #22 flagged | Claude Code (its own work, plus the owner's device check, under the owner-directed exception) |
 | 2026-11-09 | Reflects `main` @ `3dbc051`: PRs #33, #34, #25, #26 and #27 merged on 2026-11-08 under the owner's standing merge authorization, with CI green on `main` after each. RO-025 done; RO-013 and RO-029 stay in progress; the RO-014 plan is merged with its decisions approved; ADR 0010 Accepted, ADR 0008 Proposed. Open-PR list, milestone, blockers and next steps refreshed | Claude Code (its own work) |
 | 2026-11-09 | Reflects `main` @ `96862d3`: PRs #39, #41 and #42 merged under the owner's standing merge authorization, with CI green on `main` after each. RO-008 done. PR #40 merged into PR #35's branch, and #35 refreshed against `main` (`715a2a5`, CI green). #37's second and last fix round came back clean at `fd1f674`. Re-verified on `96862d3` | Claude Code (RO-008, RO-029 and RO-013 status) |
+| 2026-12-29 | Reflects `main` @ `11967e6`: PRs #29, #30, #35, #37, #45, #46 and #47 merged at the owner's direction (2026-12-29) without the deferred iPhone checks, each pinned to a Codex-clean head, with CI green on `main` after each. RO-013, RO-014, RO-028, RO-030 and RO-031 done; PR #24 closed as superseded. The phone checks are recorded as not run. |

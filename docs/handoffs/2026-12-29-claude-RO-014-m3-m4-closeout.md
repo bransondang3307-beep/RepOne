@@ -57,7 +57,7 @@ which went ahead **without** the deferred iPhone checks, per `AGENTS.md` §3 ste
 - RO-028's fix is assumed from the redesign's layout, not seen on a device.
 
 ## Next steps
-1. #49 (RO-015 PR 5.1) needs a Codex review of `1f0065757d`. Codex was at its usage limit on 2026-12-29.
+1. #49 (RO-015 PR 5.1) merged `a5a6336` after Codex's limit reset (no findings at `1f00657`); `main` CI ✅.
 2. The owner starts RO-015 PR 5.2, Codex's independent review (plan §6).
 3. After both merge, Claude Code writes PR 5.3, the Sprint 1 closeout.
 

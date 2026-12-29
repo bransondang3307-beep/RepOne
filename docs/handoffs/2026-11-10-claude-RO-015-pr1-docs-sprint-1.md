@@ -66,3 +66,14 @@ None new. The text follows the owner's plan §5 decisions (2026-11-10).
 
 ## Questions for the owner
 None.
+
+## Refresh, 2026-12-29 (after the merges)
+
+- The owner directed merging the Milestone 3/4 stack without the planned iPhone checks. Merged in order, each pinned
+  to a Codex-clean head with green CI, and each followed by green CI on `main`: #29 `12b1fba`, #30 `4e24ff3`,
+  #35 `9744a8c`, #37 `fb4856f`, #45 `acf25d8`, #46 `9e16416` (one owner-directed third fix round: Stop stays
+  available when the set's link to its recording fails to save), #47 `11967e6`. #24 was closed as superseded by #30.
+- `README.md` and `docs/architecture.md` now describe `main`. `docs/sprint-1-summary.md` cites merge commits and
+  the counts on `main` at `11967e6`, and records the iPhone checks as **not run** and owed.
+- `npm run verify` on this head: script tests 124 pass; Jest mobile 175, rep engine 27, sensor contracts 103,
+  sensor protocol 76, workout domain 38, all passing. `npm run test:firmware`: passing.

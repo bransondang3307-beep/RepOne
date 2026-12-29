@@ -17,6 +17,11 @@ interface Props {
   readonly editable: boolean;
   /** This planned set may be recorded now: the workout is active and nothing else records. */
   readonly canRecord: boolean;
+  /**
+   * This set holds the workout's recording lock. True even while the set is still `planned` because saving its link
+   * to the recording failed: the recording runs, so Stop must stay available (Codex P1 on PR #46).
+   */
+  readonly ownsRecording?: boolean;
   /** The recording controller's live snapshot, while this set is the one recording. */
   readonly live: SessionSnapshot | null;
   readonly onRecord: () => void;
@@ -50,10 +55,10 @@ export function endedEarlyText(outcome: SessionOutcome | null | undefined): stri
 }
 
 /** One set of a workout: its entered resistance, and its reps once recorded. */
-export function SetRow({ number, set, result, outcome, defaultUnit, lastTime, editable, canRecord, live, onRecord, onStop, onResistance }: Props) {
+export function SetRow({ number, set, result, outcome, defaultUnit, lastTime, editable, canRecord, ownsRecording = false, live, onRecord, onStop, onResistance }: Props) {
   const { colors } = useTheme();
   const styles = useThemedStyles(makeStyles);
-  const recording = set.status === 'recording';
+  const recording = set.status === 'recording' || (ownsRecording && set.status !== 'completed');
   const early = set.status === 'completed' ? endedEarlyText(outcome) : null;
   const statusColor = recording ? colors.danger : set.status === 'completed' ? colors.fullText : colors.textMuted;
 
@@ -65,7 +70,7 @@ export function SetRow({ number, set, result, outcome, defaultUnit, lastTime, ed
         </Text>
         <View style={styles.status}>
           <PulseDot color={statusColor} active={recording} size={7} />
-          <Text style={[styles.statusText, { color: statusColor }]}>{STATUS[set.status]}</Text>
+          <Text style={[styles.statusText, { color: statusColor }]}>{recording ? STATUS.recording : STATUS[set.status]}</Text>
         </View>
       </View>
 

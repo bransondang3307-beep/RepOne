@@ -24,9 +24,10 @@ re-reading the whole conversation. Process: `AGENTS.md` §3 step 6.
 | Date | Agent | Task | File |
 |---|---|---|---|
 | 2026-11-10 | Claude Code | RO-015: Milestone 5 plan (integration and Sprint 1 close-out), proposed; dry run on the Milestone 4 candidate; docs audit | [2026-11-10-claude-RO-015-m5-plan.md](2026-11-10-claude-RO-015-m5-plan.md) |
-| 2026-11-09 | Claude Code | RO-014 PR 1: `WorkoutController`, wiring, unit and SQLite integration tests (draft; waits for PRs #29, #30, #35) | [2026-11-09-claude-RO-014-pr1-implementation.md](2026-11-09-claude-RO-014-pr1-implementation.md) |
+| 2026-11-09 | Claude Code | RO-014 PR 4.2: workout flow UI — picker, resistance entry, recording flow (draft, on the M4 integration branch) | [2026-11-09-claude-RO-014-pr2-workout-flow.md](2026-11-09-claude-RO-014-pr2-workout-flow.md) |
 | 2026-11-09 | Claude Code | RO-034: development-host controller, read-only prototype (owner-action report; no AI API, no GitHub writes) | [2026-11-09-claude-RO-034-dev-host-controller.md](2026-11-09-claude-RO-034-dev-host-controller.md) |
 | 2026-11-09 | Claude Code | RO-008: ownership table aligned with `AGENTS.md` §2; routes live in `apps/mobile/app/` (docs only) | [2026-11-09-claude-RO-008-ownership-table.md](2026-11-09-claude-RO-008-ownership-table.md) |
+| 2026-11-09 | Claude Code | RO-014 PR 1: `WorkoutController`, wiring, unit and SQLite integration tests (draft; waits for PRs #29, #30, #35) | [2026-11-09-claude-RO-014-pr1-implementation.md](2026-11-09-claude-RO-014-pr1-implementation.md) |
 | 2026-11-09 | Claude Code | RO-029: firmware → decoder cross-boundary regression on whole streams (synthetic, test only) | [2026-11-09-claude-RO-029-firmware-decoder-boundary.md](2026-11-09-claude-RO-029-firmware-decoder-boundary.md) |
 | 2026-11-09 | Claude Code | Status closeout of the 2026-11-08 merges (PRs #33, #34, #25, #26, #27); RO-025 done | [2026-11-09-claude-status-closeout.md](2026-11-09-claude-status-closeout.md) |
 | 2026-11-09 | Claude Code | RO-013: file-backed v1 → v2 upgrade test across app launches (test only, stacked on PR #35) | [2026-11-09-claude-RO-013-file-backed-upgrade-test.md](2026-11-09-claude-RO-013-file-backed-upgrade-test.md) |

@@ -19,14 +19,14 @@
 | RO-005 | Open PR for `sprint-1-alignment` → `main` | Claude Code | P1 | done | RO-004 | [PR #3](https://github.com/bransondang3307-beep/RepOne/pull/3) — merged `cd884fc` |
 | RO-006 | Review Milestone 1 PR | Codex | P1 | done | RO-005 | Reviews on [PR #3](https://github.com/bransondang3307-beep/RepOne/pull/3) — approved `6f48f1d` |
 | RO-007 | Run Milestone 1 app in Expo Go | Owner | P1 | done | — | [Result on PR #3](https://github.com/bransondang3307-beep/RepOne/pull/3#issuecomment-6227338609) — passed (iPhone, simulated data) |
-| RO-008 | Update `docs/architecture.md` §6 ownership to `AGENTS.md` roles; correct the routes location note | Claude Code | P2 | todo | RO-003 merged | — |
+| RO-008 | Update `docs/architecture.md` §6 ownership to `AGENTS.md` roles; correct the routes location note | Claude Code | P2 | done | RO-003 merged | [PR #42](https://github.com/bransondang3307-beep/RepOne/pull/42) — merged `96862d3` |
 | RO-009 | Choose a project license | Owner | P3 | todo | — | — |
 | RO-010 | Decide whether to record the app layout in source of truth §6 | Owner (ChatGPT prepares) | P3 | todo | RO-003 merged | — |
 | RO-011 | Architecture review of Milestone 1 layout (ADR 0003) | Gemini | P2 | done | RO-005 | [PR #8](https://github.com/bransondang3307-beep/RepOne/pull/8) — merged `f41309c` |
 | RO-012 | Alignment Milestone 2: contracts, multi-channel engine wrapper, device connectivity | Claude Code | P2 | done | RO-003 merged, owner go-ahead (both met 2026-10-23) | [PR #14](https://github.com/bransondang3307-beep/RepOne/pull/14) `9a42cf0` · [PR #15](https://github.com/bransondang3307-beep/RepOne/pull/15) `9b93b32` · [PR #16](https://github.com/bransondang3307-beep/RepOne/pull/16) `058bfe4` · [PR #17](https://github.com/bransondang3307-beep/RepOne/pull/17) `f1df6b2` — all merged |
-| RO-013 | Alignment Milestone 3: workout domain + persistence | Claude Code | P2 | todo | RO-012 (done); owner go-ahead | Plan: [`docs/plans/RO-013-milestone-3-plan.md`](docs/plans/RO-013-milestone-3-plan.md) |
-| RO-014 | Alignment Milestone 4: mobile UI | Claude Code | P2 | todo | RO-013 | — |
-| RO-015 | Alignment Milestone 5: integration + Sprint 1 close-out | Claude Code + Codex | P2 | todo | RO-014 | — |
+| RO-013 | Alignment Milestone 3: workout domain + persistence | Claude Code | P2 | in-progress | RO-012 (done); owner go-ahead (given 2026-11-06) | Part 1: [PR #33](https://github.com/bransondang3307-beep/RepOne/pull/33) — merged `b5a8538`; part 2: [PR #35](https://github.com/bransondang3307-beep/RepOne/pull/35) (in review; awaits the owner's device check). Plan: [`docs/plans/RO-013-milestone-3-plan.md`](docs/plans/RO-013-milestone-3-plan.md) |
+| RO-014 | Alignment Milestone 4: mobile UI | Claude Code | P2 | todo | RO-013; PR #29 and PR #30 merged; §5 decisions approved by the owner 2026-11-08 | Plan: [`docs/plans/RO-014-milestone-4-plan.md`](docs/plans/RO-014-milestone-4-plan.md) — [PR #34](https://github.com/bransondang3307-beep/RepOne/pull/34) merged `7de56f6`; PR 4.1 prepared as draft [PR #37](https://github.com/bransondang3307-beep/RepOne/pull/37) |
+| RO-015 | Alignment Milestone 5: integration + Sprint 1 close-out | Claude Code + Codex | P2 | todo | RO-014 | Plan: [`docs/plans/RO-015-milestone-5-plan.md`](docs/plans/RO-015-milestone-5-plan.md), §5 decisions approved by the owner 2026-11-10 (PR #48) |
 | RO-016 | Research: H0 serial packet schema and sample rate | Gemini | P2 | todo | — | — |
 | RO-017 | Add ESLint config and lint step to CI | Codex | P3 | todo | RO-004 merged | — |
 | RO-018 | H0 hardware bring-up: verify parts, I²C scan, stream raw IMU | Owner | P2 | todo | — | — |
@@ -36,7 +36,7 @@
 | RO-022 | Windows CI job for the boundary checker (Linux CI retained) | Claude Code | P2 | done | RO-021 | [PR #10](https://github.com/bransondang3307-beep/RepOne/pull/10) — merged `8a70565` |
 | RO-023 | Simulated-data warning badge clips on iPhone | Claude Code | P3 | done | — | [PR #17](https://github.com/bransondang3307-beep/RepOne/pull/17) — merged `f1df6b2`; owner device check passed 2026-10-30 |
 | RO-024 | Brand configuration for display names (ADR 0006 follow-up) | Claude Code | P2 | todo | RO-020 merged | — |
-| RO-025 | Boundary-checker hardening: per-adapter infrastructure layers; `application/` imports infrastructure only via its index (RO-011 finding 2) | Claude Code | P3 | todo | before a second `src/infrastructure/<adapter>` lands | — |
+| RO-025 | Boundary-checker hardening: per-adapter infrastructure layers; `application/` imports infrastructure only via its index (RO-011 finding 2) | Claude Code | P3 | done | before a second `src/infrastructure/<adapter>` lands | [PR #25](https://github.com/bransondang3307-beep/RepOne/pull/25) — merged `15471f5` |
 | RO-026 | Decide where simulation lives: root barrel vs a `./simulation` subpath export (RO-011 §3.2) | Gemini (proposal) → owner decides | P3 | todo | RO-012 merged | — |
 | RO-027 | Dependency security: targeted Expo SDK 57 patch (`expo` 57.0.31, `expo-router` 57.0.29, `node-forge` 1.4.2) | Claude Code | P1 | done | — | [PR #21](https://github.com/bransondang3307-beep/RepOne/pull/21) — merged `4d6ce0c` |
 | RO-028 | iOS: home and History content starts under the translucent navigation header | Claude Code | P2 | todo | — | — |
@@ -190,8 +190,23 @@
     delivery, six owner decisions and the migration acceptance criteria. Not started.
   - **Owner direction, 2026-10-31:** the real-sensor BLE pipeline (RO-029) goes ahead of further workout and UI
     milestones.
+  - **Owner go-ahead, 2026-11-06** (software-first while the hardware is away): "If Milestone 3 can proceed
+    independently of open PRs, begin implementation." It can: no open PR touches `packages/workout-domain`,
+    `infrastructure/database` or `WorkoutSessionController`.
+  - **Part 1 (pure domain):** merged 2026-11-08, [PR #33](https://github.com/bransondang3307-beep/RepOne/pull/33) (`b5a8538`).
+    [ADR 0010](docs/decisions/0010-workout-domain-model.md) is **Accepted** (2026-11-08). Plan decisions 1–4
+    follow the owner's direction; the owner confirmed decisions 5 and 6 (pause only between sets; store the end
+    reason and each rep event's `source_id`) on 2026-11-08.
+  - **Part 2 (SQLite persistence):** in review, [PR #35](https://github.com/bransondang3307-beep/RepOne/pull/35), now based on `main`. It includes the PR #36
+    history regression and waits for the owner's device check (plan criterion 9).
 - **RO-014 (M4):** home dashboard, exercise selection, pause/reset via application services. Criteria: typecheck,
   tests, Android/iOS export; owner Expo Go check.
+  - **Plan:** [`docs/plans/RO-014-milestone-4-plan.md`](docs/plans/RO-014-milestone-4-plan.md) (2026-11-06, at the
+    owner's direction), merged with [PR #34](https://github.com/bransondang3307-beep/RepOne/pull/34) (`7de56f6`). It builds on PR #30's redesign and Milestone 3, in
+    three PRs. The owner approved its four §5 decisions on 2026-11-08. Implementation has not started: PR 4.1 is
+    prepared as draft [PR #37](https://github.com/bransondang3307-beep/RepOne/pull/37) (design and test definitions) until PRs #29, #30 and #35 merge.
+  - **Hardware-dependent checks** for every milestone are listed as future acceptance tests in
+    [`docs/acceptance/hardware-acceptance-tests.md`](docs/acceptance/hardware-acceptance-tests.md).
 - **RO-015 (M5):** boundary validation, full test run, Expo Go, docs + Sprint 1 summary. Codex runs the independent review.
 - **Rule:** each starts only after the previous one is merged and the owner approves.
 

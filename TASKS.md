@@ -40,7 +40,7 @@
 | RO-026 | Decide where simulation lives: root barrel vs a `./simulation` subpath export (RO-011 §3.2) | Gemini (proposal) → owner decides | P3 | todo | RO-012 merged | — |
 | RO-027 | Dependency security: targeted Expo SDK 57 patch (`expo` 57.0.31, `expo-router` 57.0.29, `node-forge` 1.4.2) | Claude Code | P1 | done | — | [PR #21](https://github.com/bransondang3307-beep/RepOne/pull/21) — merged `4d6ce0c` |
 | RO-028 | iOS: home and History content starts under the translucent navigation header | Claude Code | P2 | todo | — | — |
-| RO-029 | Real-sensor pipeline over BLE: wire protocol, codec, firmware, iPhone BLE adapter (owner-directed) | Claude Code | P1 | in-progress | RO-012 (done); RO-025 before the BLE adapter lands | — |
+| RO-029 | Real-sensor pipeline over BLE: wire protocol, codec, firmware, iPhone BLE adapter (owner-directed) | Claude Code | P1 | in-progress | RO-012 (done); RO-025 before the BLE adapter lands | Part 1: [PR #26](https://github.com/bransondang3307-beep/RepOne/pull/26) — merged `75322ea` (ADR 0008 Proposed); part 2: [PR #27](https://github.com/bransondang3307-beep/RepOne/pull/27) — merged `3dbc051`; firmware → decoder stream regression (synthetic): [PR #41](https://github.com/bransondang3307-beep/RepOne/pull/41) — merged `9664fc5`; part 3: [PR #28](https://github.com/bransondang3307-beep/RepOne/pull/28) open, parked at its fix-round limit |
 | RO-031 | Upgrade the app to Expo SDK 58 (the current Expo Go needs it) (owner-directed) | Claude Code | P1 | in-review | — | `claude/RO-031-expo-sdk-58`; PR to be opened by the owner |
 
 ## Task details

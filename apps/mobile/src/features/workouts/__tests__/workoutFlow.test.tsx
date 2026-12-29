@@ -253,6 +253,49 @@ describe.each(['light', 'dark'] as const)('workout flow components (%s theme)', 
     expect(texts(tree)).toContain('Completed');
   });
 
+  it('keeps Stop available when saving the set\'s link to its recording fails (Codex P1 on PR #46)', async () => {
+    const scheduler = new ManualScheduler();
+    let now = 1_700_000_000_000;
+    const base = createInMemoryRepositories();
+    let failLink = true;
+    const repositories = {
+      ...base,
+      workouts: {
+        ...base.workouts,
+        save: async (record: Parameters<typeof base.workouts.save>[0]) => {
+          if (failLink && record.sets.some((s) => s.status === 'recording')) throw new Error('disk full (simulated)');
+          return base.workouts.save(record);
+        },
+      },
+    };
+    const container = assembleContainer(repositories, { now: () => (now += 1000) }, { scheduler, seed: 1 });
+    const store = workoutStoreFor(container);
+    await store.getState().load();
+    await store.getState().newWorkout();
+    await store.getState().createAndAddExercise({ name: 'Row', machine: null });
+    await store.getState().addSet(store.getState().workout.record!.exercises[0]!.id);
+    await store.getState().start();
+    await store.getState().recordSet(store.getState().workout.record!.sets[0]!.id);
+    expect(store.getState().workout.record!.sets[0]!.status).toBe('planned'); // the link save failed
+    expect(store.getState().workout.recordingSetId).not.toBeNull();
+
+    const tree = render(
+      <SafeAreaProvider initialMetrics={{ frame: { x: 0, y: 0, width: 390, height: 844 }, insets: { top: 47, left: 0, right: 0, bottom: 34 } }}>
+        <AppServicesProvider container={container}>
+          <WorkoutScreen />
+        </AppServicesProvider>
+      </SafeAreaProvider>,
+    );
+    await settle();
+    expect(texts(tree)).toContain('Recording');
+    failLink = false;
+    await act(async () => button(tree, 'Stop set').props.onPress());
+    await settle();
+    expect(store.getState().workout.recordingSetId).toBeNull();
+    expect(store.getState().workout.record!.sets[0]!.status).toBe('completed');
+    expect(container.controller.getSnapshot().status).not.toBe('recording');
+  });
+
   it('WorkoutScreen runs a workout end to end with the simulated sensor', async () => {
     const scheduler = new ManualScheduler();
     let now = 1_700_000_000_000;

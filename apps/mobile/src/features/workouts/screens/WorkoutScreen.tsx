@@ -147,6 +147,7 @@ function ExerciseCard({ record, entryId, editable, canRecord }: { record: Workou
           lastTime={lastText}
           editable={editable}
           canRecord={canRecord}
+          ownsRecording={workout.recordingSetId === set.id}
           live={workout.recordingSetId === set.id && recordingLive?.sessionId === set.recording_session_id ? recordingLive : null}
           onRecord={() => void recordSet(set.id)}
           onStop={() => void stopSet()}

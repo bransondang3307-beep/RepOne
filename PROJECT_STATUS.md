@@ -8,9 +8,9 @@
 
 | | |
 |---|---|
-| **Last updated** | 2026-12-30 by Claude Code: Sprint 2 started at the owner's direction; its plan (RO-035) is proposed; RO-024 merged and done |
-| **`main` at** | `d9aaf83` — "Merge PR #53: RO-024 brand configuration for display names (ADR 0006)" |
-| **CI on `main`** | GitHub Actions `CI` on every push and PR: Linux `verify` (boundaries, workflow policy, typecheck, tests) and a Windows job (boundary checker + script tests); handoff check on PRs. Last run on `main`: [52675834206](https://github.com/bransondang3307-beep/RepOne/actions/runs/52675834206) on `d9aaf83` — Linux ✅, Windows ✅ (the handoff check runs on PRs only) |
+| **Last updated** | 2026-12-30 by Claude Code: RO-036 (recordings) and RO-037 (evaluation harness) merged and done; Sprint 2 software for H0-B/C is ready and waits on the owner's bench session (RO-018) |
+| **`main` at** | `5d1e85c` — "Merge PR #57: RO-037 offline evaluation harness (measures only)" |
+| **CI on `main`** | GitHub Actions `CI` on every push and PR: Linux `verify` (boundaries, workflow policy, typecheck, tests) and a Windows job (boundary checker + script tests); handoff check on PRs. Last run on `main`: [52682090257](https://github.com/bransondang3307-beep/RepOne/actions/runs/52682090257) on `5d1e85c` — Linux ✅, Windows ✅ (the handoff check runs on PRs only) |
 | **Current phase** | **Sprint 1 is closed (2026-12-30): alignment Milestones 1–5 are done.** Owner-directed closeout with two gaps recorded, not hidden: the iPhone checks of Milestones 3–4, the redesign and the v1 → v2 upgrade were **not run**, and Codex's independent Sprint 1 review was **not run** (Codex cannot start that task from GitHub; carried to Sprint 2). All rep data is still **simulated**; no physical sensor has been used. **Sprint 2 started 2026-12-30** (owner-directed): goal H0, the first real sensor data; plan [`docs/plans/RO-035-sprint-2-plan.md`](docs/plans/RO-035-sprint-2-plan.md) **approved** by the owner (2026-12-30); RO-036–RO-038 added. RO-024 (brand configuration) done. |
 | **Hardware** | No real sensor connected to the software yet (source of truth §2). All rep data is simulated. The protocol, codec and Uno USB firmware are merged, but **compiled and host-tested only**: nothing has been flashed, and the MPU-6050 and a BLE-capable board are not physically verified or selected. |
 | **AI cost** | **$0 additional AI API spending** (owner rule, ADR 0005): subscriptions only, no AI API keys or paid AI services; enforced in CI by `npm run check:workflows` |
@@ -56,6 +56,10 @@
 | 2026-12-29 | [PR #49](https://github.com/bransondang3307-beep/RepOne/pull/49) | `a5a6336` | **RO-015** PR 5.1: docs describe `main`, Sprint 1 summary (docs; RO-015 stays open) | [52555158614](https://github.com/bransondang3307-beep/RepOne/actions/runs/52555158614) ✅ |
 | 2026-12-30 | [PR #52](https://github.com/bransondang3307-beep/RepOne/pull/52) | `1223a50` | **RO-015** Sprint 1 closeout (owner-directed; docs) — **RO-015 done** | [52673925229](https://github.com/bransondang3307-beep/RepOne/actions/runs/52673925229) ✅ |
 | 2026-12-30 | [PR #53](https://github.com/bransondang3307-beep/RepOne/pull/53) | `d9aaf83` | **RO-024** brand configuration (`brand.json`/`brand.ts`), `app.config.ts`, hardcoded-name guard — **done** | [52675834206](https://github.com/bransondang3307-beep/RepOne/actions/runs/52675834206) ✅ |
+| 2026-12-30 | [PR #54](https://github.com/bransondang3307-beep/RepOne/pull/54) | `5f4c89d` | **RO-035** Sprint 2 plan (docs) | [52676751027](https://github.com/bransondang3307-beep/RepOne/actions/runs/52676751027) ✅ |
+| 2026-12-30 | [PR #55](https://github.com/bransondang3307-beep/RepOne/pull/55) | `425e966` | **RO-035** owner approval; RO-036–RO-038 added (docs) | [52677680584](https://github.com/bransondang3307-beep/RepOne/actions/runs/52677680584) ✅ |
+| 2026-12-30 | [PR #56](https://github.com/bransondang3307-beep/RepOne/pull/56) | `62d1449` | **RO-036** `@repone/recordings` + `recording` CLI — **done** (synthetic-tested) | [52680235295](https://github.com/bransondang3307-beep/RepOne/actions/runs/52680235295) ✅ |
+| 2026-12-30 | [PR #57](https://github.com/bransondang3307-beep/RepOne/pull/57) | `5d1e85c` | **RO-037** evaluation harness (`npm run evaluate`, measures only) — **done** (synthetic-tested) | [52682090257](https://github.com/bransondang3307-beep/RepOne/actions/runs/52682090257) ✅ |
 
 `TASKS.md` marks RO-003…RO-008, RO-011…RO-014, RO-019…RO-023, RO-025, RO-027, RO-028, RO-030 and RO-031 `done`, with the evidence under each task.
 - **RO-006** (assigned to Codex) and **RO-007** (assigned to the owner) were reconciled by Claude Code at the owner's
@@ -261,7 +265,8 @@ Assessed 2026-12-29 against `main` @ `a5a6336`.
 
 ## Next steps (priority order — details in `TASKS.md`)
 
-1. **Owner:** the H0 bench bring-up (RO-018). **Claude Code, in parallel:** RO-036, then RO-037.
+1. **Owner:** the H0 bench bring-up (RO-018), then a first session following `docs/recording.md`. **Claude Code:**
+   RO-038's analysis as soon as a labeled physical recording exists (RO-036 and RO-037 are done).
 2. **Owner:** start Codex's independent Sprint 1 review from the Codex app with the prompt in the RO-015 plan's §6
    (now a Sprint 2 item); Claude Code fixes its findings.
 3. **Owner, when convenient:** run the owed iPhone checks on `main` (Today / Record / History, a workout end to end,
@@ -302,3 +307,4 @@ Assessed 2026-12-29 against `main` @ `a5a6336`.
 | 2026-12-30 | Sprint 1 closed at the owner's direction: RO-015 done. Codex's independent review (plan PR 5.2) and the iPhone checks of Milestones 3–4 were not run and are carried to Sprint 2. |
 | 2026-12-30 | Sprint 2 started (owner-directed). RO-024 merged and done (`d9aaf83`). Sprint 2 plan RO-035 proposed. |
 | 2026-12-30 | Sprint 2 plan approved by the owner (all five decisions); RO-036, RO-037, RO-038 added. |
+| 2026-12-30 | RO-036 and RO-037 merged and done (synthetic-tested). Sprint 2's remaining work, RO-018 then RO-038, needs the owner's bench session. |

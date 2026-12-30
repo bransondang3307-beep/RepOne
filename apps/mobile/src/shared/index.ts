@@ -1,4 +1,5 @@
 // Shared, feature-agnostic UI building blocks: theme, motion and components.
+export { brand, type Brand } from './brand';
 export { BarChart, type BarDatum } from './components/BarChart';
 export { Card } from './components/Card';
 export { FadeIn } from './components/FadeIn';

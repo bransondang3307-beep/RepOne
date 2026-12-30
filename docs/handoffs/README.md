@@ -23,6 +23,7 @@ re-reading the whole conversation. Process: `AGENTS.md` §3 step 6.
 
 | Date | Agent | Task | File |
 |---|---|---|---|
+| 2026-12-30 | Claude Code | RO-037: offline evaluation harness (`npm run evaluate`); RO-036 recorded done | [2026-12-30-claude-RO-037.md](2026-12-30-claude-RO-037.md) |
 | 2026-12-30 | Claude Code | RO-036: `@repone/recordings` (manifest, capture decoding, labels, replay, synthetic fixtures) and the `recording` CLI | [2026-12-30-claude-RO-036.md](2026-12-30-claude-RO-036.md) |
 | 2026-12-30 | Claude Code | RO-035: owner approval of the Sprint 2 plan; RO-036–RO-038 added | [2026-12-30-claude-RO-035-approval.md](2026-12-30-claude-RO-035-approval.md) |
 | 2026-12-30 | Claude Code | RO-035: Sprint 2 plan (H0, the first real sensor data), proposed; RO-024 status | [2026-12-30-claude-RO-035-sprint-2-plan.md](2026-12-30-claude-RO-035-sprint-2-plan.md) |

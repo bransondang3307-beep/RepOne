@@ -8,10 +8,10 @@
 
 | | |
 |---|---|
-| **Last updated** | 2026-12-30 by Claude Code: Sprint 1 closed at the owner's direction ("i need repone to be done by TODAY"); RO-015 done; Codex's independent Sprint 1 review (plan PR 5.2) not run and carried to Sprint 2 |
-| **`main` at** | `de7834f` — "Merge PR #51: RO-014 status update — Milestones 3 and 4 closed (owner-directed merges, 2026-12-29; docs)" |
-| **CI on `main`** | GitHub Actions `CI` on every push and PR: Linux `verify` (boundaries, workflow policy, typecheck, tests) and a Windows job (boundary checker + script tests); handoff check on PRs. Last run on `main`: [52557290287](https://github.com/bransondang3307-beep/RepOne/actions/runs/52557290287) on `de7834f` — Linux ✅, Windows ✅ (the handoff check runs on PRs only) |
-| **Current phase** | **Sprint 1 is closed (2026-12-30): alignment Milestones 1–5 are done.** Owner-directed closeout with two gaps recorded, not hidden: the iPhone checks of Milestones 3–4, the redesign and the v1 → v2 upgrade were **not run**, and Codex's independent Sprint 1 review was **not run** (Codex cannot start that task from GitHub; carried to Sprint 2). All rep data is still **simulated**; no physical sensor has been used. Sprint 2 **not started**. |
+| **Last updated** | 2026-12-30 by Claude Code: Sprint 2 started at the owner's direction; its plan (RO-035) is proposed; RO-024 merged and done |
+| **`main` at** | `d9aaf83` — "Merge PR #53: RO-024 brand configuration for display names (ADR 0006)" |
+| **CI on `main`** | GitHub Actions `CI` on every push and PR: Linux `verify` (boundaries, workflow policy, typecheck, tests) and a Windows job (boundary checker + script tests); handoff check on PRs. Last run on `main`: [52675834206](https://github.com/bransondang3307-beep/RepOne/actions/runs/52675834206) on `d9aaf83` — Linux ✅, Windows ✅ (the handoff check runs on PRs only) |
+| **Current phase** | **Sprint 1 is closed (2026-12-30): alignment Milestones 1–5 are done.** Owner-directed closeout with two gaps recorded, not hidden: the iPhone checks of Milestones 3–4, the redesign and the v1 → v2 upgrade were **not run**, and Codex's independent Sprint 1 review was **not run** (Codex cannot start that task from GitHub; carried to Sprint 2). All rep data is still **simulated**; no physical sensor has been used. **Sprint 2 started 2026-12-30** (owner-directed): goal H0, the first real sensor data; plan [`docs/plans/RO-035-sprint-2-plan.md`](docs/plans/RO-035-sprint-2-plan.md) **proposed**, awaiting the owner's §5 decisions. RO-024 (brand configuration) done. |
 | **Hardware** | No real sensor connected to the software yet (source of truth §2). All rep data is simulated. The protocol, codec and Uno USB firmware are merged, but **compiled and host-tested only**: nothing has been flashed, and the MPU-6050 and a BLE-capable board are not physically verified or selected. |
 | **AI cost** | **$0 additional AI API spending** (owner rule, ADR 0005): subscriptions only, no AI API keys or paid AI services; enforced in CI by `npm run check:workflows` |
 
@@ -54,6 +54,8 @@
 | 2026-12-29 | [PR #46](https://github.com/bransondang3307-beep/RepOne/pull/46) | `9e16416` | **RO-014** PR 4.2: workout flow UI (one owner-directed third fix round: Stop stays available when the set's recording link fails to save) | [52509984264](https://github.com/bransondang3307-beep/RepOne/actions/runs/52509984264) ✅ |
 | 2026-12-29 | [PR #47](https://github.com/bransondang3307-beep/RepOne/pull/47) | `11967e6` | **RO-014** PR 4.3: Today's workout cards and History's workouts — **RO-014 done** (owner-directed closeout; Milestone 4 acceptance on a phone not run) | [52510855446](https://github.com/bransondang3307-beep/RepOne/actions/runs/52510855446) ✅ |
 | 2026-12-29 | [PR #49](https://github.com/bransondang3307-beep/RepOne/pull/49) | `a5a6336` | **RO-015** PR 5.1: docs describe `main`, Sprint 1 summary (docs; RO-015 stays open) | [52555158614](https://github.com/bransondang3307-beep/RepOne/actions/runs/52555158614) ✅ |
+| 2026-12-30 | [PR #52](https://github.com/bransondang3307-beep/RepOne/pull/52) | `1223a50` | **RO-015** Sprint 1 closeout (owner-directed; docs) — **RO-015 done** | [52673925229](https://github.com/bransondang3307-beep/RepOne/actions/runs/52673925229) ✅ |
+| 2026-12-30 | [PR #53](https://github.com/bransondang3307-beep/RepOne/pull/53) | `d9aaf83` | **RO-024** brand configuration (`brand.json`/`brand.ts`), `app.config.ts`, hardcoded-name guard — **done** | [52675834206](https://github.com/bransondang3307-beep/RepOne/actions/runs/52675834206) ✅ |
 
 `TASKS.md` marks RO-003…RO-008, RO-011…RO-014, RO-019…RO-023, RO-025, RO-027, RO-028, RO-030 and RO-031 `done`, with the evidence under each task.
 - **RO-006** (assigned to Codex) and **RO-007** (assigned to the owner) were reconciled by Claude Code at the owner's
@@ -200,7 +202,7 @@ merged milestone.
 | Boundary-checker hardening: per-adapter infrastructure layers, index-only `application/` imports (RO-011 finding 2) | **RO-025** | **done**: PR #25, merged `15471f5` | None |
 | Ownership table in `docs/architecture.md` §6, and the `apps/mobile/AGENTS.md` routes note (RO-011 finding 4) | **RO-008** | **done**: PR #42, merged `96862d3` | Optional: `docs/agents/ANTIGRAVITY.md` step 3 still calls the routes note a discrepancy (outside RO-008's files) |
 | Record the `apps/` + `packages/` layout in source of truth §6? | RO-010 | `todo` | Owner decision (ChatGPT prepares) |
-| Brand configuration for display names (ADR 0006 follow-up; RO-011 finding 5) | **RO-024** | `todo`, P2 (code) | Claude Code, once prioritised |
+| Brand configuration for display names (ADR 0006 follow-up; RO-011 finding 5) | **RO-024** | **done**: PR #53, merged `d9aaf83` | None |
 | Where simulation lives: root barrel vs a `./simulation` subpath (RO-011 §3.2) | **RO-026** | `todo`, P3; unblocked now that RO-012 has merged | Gemini proposes, owner decides |
 | Brand-neutral H0 stream header (RO-011 finding 5; ADR 0006 §3) | RO-016 scope note | `todo` (with RO-016) | RO-029's protocol proposal overlaps RO-016; owner or ChatGPT to re-scope RO-016 |
 
@@ -259,12 +261,13 @@ Assessed 2026-12-29 against `main` @ `a5a6336`.
 
 ## Next steps (priority order — details in `TASKS.md`)
 
-1. **Owner:** start Codex's independent Sprint 1 review from the Codex app with the prompt in the RO-015 plan's §6
+1. **Owner:** approve the Sprint 2 plan's §5 decisions (RO-035); then the H0 bench bring-up (RO-018).
+2. **Owner:** start Codex's independent Sprint 1 review from the Codex app with the prompt in the RO-015 plan's §6
    (now a Sprint 2 item); Claude Code fixes its findings.
-2. **Owner, when convenient:** run the owed iPhone checks on `main` (Today / Record / History, a workout end to end,
+3. **Owner, when convenient:** run the owed iPhone checks on `main` (Today / Record / History, a workout end to end,
    and the upgrade from a v1 install).
-3. **Owner:** decisions on the parked PRs #28 and #31, and on Codex's PR #38.
-4. **Owner, manual items this environment cannot do:**
+4. **Owner:** decisions on the parked PRs #28 and #31, and on Codex's PR #38.
+5. **Owner, manual items this environment cannot do:**
    - delete `claude/RO-012-integration-candidate`, the `claude/RO-022-preview-*` branches and, optionally, merged
      branches;
    - create the archive tag `archive/RO-019-api-loop-v1` on `af8acd9` (ADR 0005 §6);
@@ -297,3 +300,4 @@ Assessed 2026-12-29 against `main` @ `a5a6336`.
 | 2026-11-09 | Reflects `main` @ `96862d3`: PRs #39, #41 and #42 merged under the owner's standing merge authorization, with CI green on `main` after each. RO-008 done. PR #40 merged into PR #35's branch, and #35 refreshed against `main` (`715a2a5`, CI green). #37's second and last fix round came back clean at `fd1f674`. Re-verified on `96862d3` | Claude Code (RO-008, RO-029 and RO-013 status) |
 | 2026-12-29 | Reflects `main` @ `a5a6336`: PRs #29, #30, #35, #37, #45, #46, #47 and #49 merged at the owner's direction (2026-12-29) without the deferred iPhone checks, each pinned to a Codex-clean head, with CI green on `main` after each. RO-013, RO-014, RO-028, RO-030 and RO-031 done; PR #24 closed as superseded. The phone checks are recorded as not run. |
 | 2026-12-30 | Sprint 1 closed at the owner's direction: RO-015 done. Codex's independent review (plan PR 5.2) and the iPhone checks of Milestones 3–4 were not run and are carried to Sprint 2. |
+| 2026-12-30 | Sprint 2 started (owner-directed). RO-024 merged and done (`d9aaf83`). Sprint 2 plan RO-035 proposed. |

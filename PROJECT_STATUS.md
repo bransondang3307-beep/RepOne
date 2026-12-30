@@ -11,7 +11,7 @@
 | **Last updated** | 2026-12-30 by Claude Code: Sprint 2 started at the owner's direction; its plan (RO-035) is proposed; RO-024 merged and done |
 | **`main` at** | `d9aaf83` — "Merge PR #53: RO-024 brand configuration for display names (ADR 0006)" |
 | **CI on `main`** | GitHub Actions `CI` on every push and PR: Linux `verify` (boundaries, workflow policy, typecheck, tests) and a Windows job (boundary checker + script tests); handoff check on PRs. Last run on `main`: [52675834206](https://github.com/bransondang3307-beep/RepOne/actions/runs/52675834206) on `d9aaf83` — Linux ✅, Windows ✅ (the handoff check runs on PRs only) |
-| **Current phase** | **Sprint 1 is closed (2026-12-30): alignment Milestones 1–5 are done.** Owner-directed closeout with two gaps recorded, not hidden: the iPhone checks of Milestones 3–4, the redesign and the v1 → v2 upgrade were **not run**, and Codex's independent Sprint 1 review was **not run** (Codex cannot start that task from GitHub; carried to Sprint 2). All rep data is still **simulated**; no physical sensor has been used. **Sprint 2 started 2026-12-30** (owner-directed): goal H0, the first real sensor data; plan [`docs/plans/RO-035-sprint-2-plan.md`](docs/plans/RO-035-sprint-2-plan.md) **proposed**, awaiting the owner's §5 decisions. RO-024 (brand configuration) done. |
+| **Current phase** | **Sprint 1 is closed (2026-12-30): alignment Milestones 1–5 are done.** Owner-directed closeout with two gaps recorded, not hidden: the iPhone checks of Milestones 3–4, the redesign and the v1 → v2 upgrade were **not run**, and Codex's independent Sprint 1 review was **not run** (Codex cannot start that task from GitHub; carried to Sprint 2). All rep data is still **simulated**; no physical sensor has been used. **Sprint 2 started 2026-12-30** (owner-directed): goal H0, the first real sensor data; plan [`docs/plans/RO-035-sprint-2-plan.md`](docs/plans/RO-035-sprint-2-plan.md) **approved** by the owner (2026-12-30); RO-036–RO-038 added. RO-024 (brand configuration) done. |
 | **Hardware** | No real sensor connected to the software yet (source of truth §2). All rep data is simulated. The protocol, codec and Uno USB firmware are merged, but **compiled and host-tested only**: nothing has been flashed, and the MPU-6050 and a BLE-capable board are not physically verified or selected. |
 | **AI cost** | **$0 additional AI API spending** (owner rule, ADR 0005): subscriptions only, no AI API keys or paid AI services; enforced in CI by `npm run check:workflows` |
 
@@ -261,7 +261,7 @@ Assessed 2026-12-29 against `main` @ `a5a6336`.
 
 ## Next steps (priority order — details in `TASKS.md`)
 
-1. **Owner:** approve the Sprint 2 plan's §5 decisions (RO-035); then the H0 bench bring-up (RO-018).
+1. **Owner:** the H0 bench bring-up (RO-018). **Claude Code, in parallel:** RO-036, then RO-037.
 2. **Owner:** start Codex's independent Sprint 1 review from the Codex app with the prompt in the RO-015 plan's §6
    (now a Sprint 2 item); Claude Code fixes its findings.
 3. **Owner, when convenient:** run the owed iPhone checks on `main` (Today / Record / History, a workout end to end,
@@ -301,3 +301,4 @@ Assessed 2026-12-29 against `main` @ `a5a6336`.
 | 2026-12-29 | Reflects `main` @ `a5a6336`: PRs #29, #30, #35, #37, #45, #46, #47 and #49 merged at the owner's direction (2026-12-29) without the deferred iPhone checks, each pinned to a Codex-clean head, with CI green on `main` after each. RO-013, RO-014, RO-028, RO-030 and RO-031 done; PR #24 closed as superseded. The phone checks are recorded as not run. |
 | 2026-12-30 | Sprint 1 closed at the owner's direction: RO-015 done. Codex's independent review (plan PR 5.2) and the iPhone checks of Milestones 3–4 were not run and are carried to Sprint 2. |
 | 2026-12-30 | Sprint 2 started (owner-directed). RO-024 merged and done (`d9aaf83`). Sprint 2 plan RO-035 proposed. |
+| 2026-12-30 | Sprint 2 plan approved by the owner (all five decisions); RO-036, RO-037, RO-038 added. |

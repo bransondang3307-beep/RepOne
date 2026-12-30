@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Task** | RO-035 (owner-directed: "start sprint 2", 2026-12-30) |
-| **Status** | **Proposed.** The owner approves §5. Nothing here is a result |
+| **Status** | **Approved** by the owner on 2026-12-30 (all five §5 decisions). Nothing here is a result |
 | **Base** | `main` @ `d9aaf83` (Sprint 1 closed in `1223a50`; RO-024 merged in `d9aaf83`) |
 | **Source of truth** | §4 (H0 before H1), §8 (H0-A … H0-E exit gates), §11 (immediate next action) |
 
@@ -65,3 +65,6 @@ Rules carried from Sprint 1:
    selectorized-machine arm), not active gym equipment (`AGENTS.md`: no experimental mounts on active equipment).
 5. **Carry-overs:** the owner starts Codex's independent Sprint 1 review from the Codex app, and runs the owed
    iPhone checks when convenient. Neither blocks B or C.
+
+**Approved 2026-12-30** by the owner ("Approve all five"): decisions 1–5 as written. RO-036, RO-037 and RO-038
+are added to `TASKS.md`.

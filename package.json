@@ -7,8 +7,10 @@
     "packages/*"
   ],
   "scripts": {
-    "test": "npm run test:scripts && npm run test --workspaces --if-present",
+    "test": "npm run test:scripts && npm run test:tools && npm run test --workspaces --if-present",
     "test:scripts": "node --test scripts/check-boundaries.test.mjs scripts/check-workflow-policy.test.mjs scripts/dev-host/controller.test.mjs scripts/dev-host/safety.test.mjs",
+    "test:tools": "node --experimental-transform-types --disable-warning=ExperimentalWarning --test tools/recording/recording.test.mjs",
+    "recording": "node --experimental-transform-types --disable-warning=ExperimentalWarning tools/recording/recording.mjs",
     "dev-host:report": "node scripts/dev-host/dev-host.mjs report",
     "test:firmware": "node firmware/test/host/run.mjs && node --experimental-transform-types --disable-warning=ExperimentalWarning --test firmware/tools/decode-serial-capture.test.mjs firmware/tools/firmware-to-decoder.test.mjs",
     "decode:serial": "node --experimental-transform-types --disable-warning=ExperimentalWarning firmware/tools/decode-serial-capture.mjs",

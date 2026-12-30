@@ -23,6 +23,7 @@ re-reading the whole conversation. Process: `AGENTS.md` §3 step 6.
 
 | Date | Agent | Task | File |
 |---|---|---|---|
+| 2026-12-30 | Claude Code | RO-015: Sprint 1 closeout (owner-directed); Codex's independent review and iPhone checks carried to Sprint 2 | [2026-12-30-claude-RO-015-sprint-1-closeout.md](2026-12-30-claude-RO-015-sprint-1-closeout.md) |
 | 2026-12-29 | Claude Code | RO-013 / RO-014: Milestone 3 and 4 closeout status after the owner-directed merges (no iPhone checks run) | [2026-12-29-claude-RO-014-m3-m4-closeout.md](2026-12-29-claude-RO-014-m3-m4-closeout.md) |
 | 2026-11-10 | Claude Code | RO-015 PR 5.1: docs sync and the Sprint 1 summary (draft, on the Milestone 4 stack) | [2026-11-10-claude-RO-015-pr1-docs-sprint-1.md](2026-11-10-claude-RO-015-pr1-docs-sprint-1.md) |
 | 2026-11-10 | Claude Code | RO-015: Milestone 5 plan (integration and Sprint 1 close-out), proposed; dry run on the Milestone 4 candidate; docs audit | [2026-11-10-claude-RO-015-m5-plan.md](2026-11-10-claude-RO-015-m5-plan.md) |

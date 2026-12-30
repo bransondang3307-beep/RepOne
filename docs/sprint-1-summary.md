@@ -1,8 +1,9 @@
 # Sprint 1 summary
 
 - **Scope:** the alignment plan's Milestones 1–5 (`TASKS.md` RO-003 … RO-015) and the supporting tasks around them.
-- **Status:** written for the Sprint 1 close-out (RO-015 PR 5.1, plan:
-  [`docs/plans/RO-015-milestone-5-plan.md`](plans/RO-015-milestone-5-plan.md)).
+- **Status:** Sprint 1 **closed** on 2026-12-30 at the owner's direction (RO-015; plan:
+  [`docs/plans/RO-015-milestone-5-plan.md`](plans/RO-015-milestone-5-plan.md)). Codex's independent review (plan
+  PR 5.2) was **not run** and is carried to Sprint 2 (§4).
   - Merged work is cited by merge commit. Milestones 3 and 4, SDK 58 and the redesign merged on 2026-12-29 at the
     owner's direction, **without** the planned iPhone checks (see §2).
   - The close-out status is recorded in [`PROJECT_STATUS.md`](../PROJECT_STATUS.md).
@@ -21,7 +22,7 @@
 | | `WorkoutController`: lifecycle, recording a set, save-failure and stale-event handling | [PR #37](https://github.com/bransondang3307-beep/RepOne/pull/37) `fb4856f` (design), [PR #45](https://github.com/bransondang3307-beep/RepOne/pull/45) `acf25d8` |
 | | Workout flow UI: picker, resistance entry, recording, pause between sets, finish | [PR #46](https://github.com/bransondang3307-beep/RepOne/pull/46) `9e16416` |
 | | Today's workout cards; History's workouts with set detail; "All sets" keeps standalone recordings | [PR #47](https://github.com/bransondang3307-beep/RepOne/pull/47) `11967e6` |
-| **M5** (RO-015) | Close-out plan, five owner decisions approved 2026-11-10; this summary and the docs sync | [PR #48](https://github.com/bransondang3307-beep/RepOne/pull/48); PR 5.1 |
+| **M5** (RO-015) | Close-out plan, five owner decisions approved 2026-11-10; this summary and the docs sync; closeout | [PR #48](https://github.com/bransondang3307-beep/RepOne/pull/48) `f64eedd`; [PR #49](https://github.com/bransondang3307-beep/RepOne/pull/49) `a5a6336`; the closeout PR |
 | Expo SDK 58 (RO-031) and UI redesign (RO-030) | The current Expo Go; Today / Record / History in light and dark | [PR #29](https://github.com/bransondang3307-beep/RepOne/pull/29) `12b1fba`, [PR #30](https://github.com/bransondang3307-beep/RepOne/pull/30) `4e24ff3` |
 | Real-sensor pipeline (RO-029), parts 1–2 | IMU stream wire protocol and codec ([ADR 0008](decisions/0008-imu-stream-wire-protocol.md), **Proposed**); Uno R3 USB firmware and serial-capture decoder; firmware → decoder stream regression | PRs #26 `75322ea`, #27 `3dbc051`, #41 `9664fc5` |
 | Workflow at $0 extra AI cost (RO-019) | Claude Code ↔ Codex review through GitHub, no AI API keys; enforced in CI ([ADR 0005](decisions/0005-zero-cost-claude-codex-collaboration.md)) | [PR #11](https://github.com/bransondang3307-beep/RepOne/pull/11) `acb9857` |
@@ -85,6 +86,7 @@ These carry-overs follow the owner's decisions of 2026-11-10 (plan §5).
 | RO-016: serial packet research | Needs re-scoping, since RO-029's protocol overlaps it |
 | RO-024 brand configuration; RO-026 where simulation lives; RO-017 ESLint | `todo` |
 | RO-009 license; RO-010 app layout in the source of truth | Owner decisions |
+| Codex's independent Sprint 1 review (RO-015 plan PR 5.2, prompt in its §6) | Not run: Codex starts this task only from the Codex app. The owner starts it |
 | RO-033: Codex's PR-coordination pilot ([PR #38](https://github.com/bransondang3307-beep/RepOne/pull/38)) | Waits for the owner's review |
 | The owner's iPhone checks of the redesign, the v1 → v2 database upgrade and the Milestone 4 flow | Owed: merged without them (2026-12-29) |
 | Expo tooling advisories; `expo-doctor` network checks | Recheck at each Expo patch, and where the network allows |

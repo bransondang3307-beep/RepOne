@@ -8,10 +8,10 @@
 
 | | |
 |---|---|
-| **Last updated** | 2026-12-29 by Claude Code: the Milestone 3/4 merges the owner directed on 2026-12-29 without the deferred iPhone checks (PRs #29, #30, #35, #37, #45, #46, #47); RO-013, RO-014, RO-028, RO-030 and RO-031 done; PR #24 closed as superseded |
-| **`main` at** | `a5a6336` — "Merge PR #49: RO-015 PR 5.1 — docs describe main, Sprint 1 summary (docs)" |
-| **CI on `main`** | GitHub Actions `CI` on every push and PR: Linux `verify` (boundaries, workflow policy, typecheck, tests) and a Windows job (boundary checker + script tests); handoff check on PRs. Last run on `main`: [52555158614](https://github.com/bransondang3307-beep/RepOne/actions/runs/52555158614) on `a5a6336` — Linux ✅, Windows ✅ (the handoff check runs on PRs only) |
-| **Current phase** | Sprint 1 close-out. **Milestones 1–4 are done.** Milestones 3 and 4, Expo SDK 58 and the redesign merged on 2026-12-29 at the owner's direction **without** the planned iPhone checks (redesign, v1 → v2 database upgrade, Milestone 4 acceptance), which are still owed. **Milestone 5 (RO-015)** is in progress: PR 5.1 is #49; PR 5.2 is Codex's independent review, started by the owner. **RO-029:** protocol, codec and firmware merged (ADR 0008 Proposed); the iPhone BLE adapter (PR #28) is parked. Sprint 2 **not started**. |
+| **Last updated** | 2026-12-30 by Claude Code: Sprint 1 closed at the owner's direction ("i need repone to be done by TODAY"); RO-015 done; Codex's independent Sprint 1 review (plan PR 5.2) not run and carried to Sprint 2 |
+| **`main` at** | `de7834f` — "Merge PR #51: RO-014 status update — Milestones 3 and 4 closed (owner-directed merges, 2026-12-29; docs)" |
+| **CI on `main`** | GitHub Actions `CI` on every push and PR: Linux `verify` (boundaries, workflow policy, typecheck, tests) and a Windows job (boundary checker + script tests); handoff check on PRs. Last run on `main`: [52557290287](https://github.com/bransondang3307-beep/RepOne/actions/runs/52557290287) on `de7834f` — Linux ✅, Windows ✅ (the handoff check runs on PRs only) |
+| **Current phase** | **Sprint 1 is closed (2026-12-30): alignment Milestones 1–5 are done.** Owner-directed closeout with two gaps recorded, not hidden: the iPhone checks of Milestones 3–4, the redesign and the v1 → v2 upgrade were **not run**, and Codex's independent Sprint 1 review was **not run** (Codex cannot start that task from GitHub; carried to Sprint 2). All rep data is still **simulated**; no physical sensor has been used. Sprint 2 **not started**. |
 | **Hardware** | No real sensor connected to the software yet (source of truth §2). All rep data is simulated. The protocol, codec and Uno USB firmware are merged, but **compiled and host-tested only**: nothing has been flashed, and the MPU-6050 and a BLE-capable board are not physically verified or selected. |
 | **AI cost** | **$0 additional AI API spending** (owner rule, ADR 0005): subscriptions only, no AI API keys or paid AI services; enforced in CI by `npm run check:workflows` |
 
@@ -243,15 +243,15 @@ Assessed 2026-12-29 against `main` @ `a5a6336`.
     - an IMU failure, its 2 s retry and the status packets.
   - The iPhone BLE adapter (PR #28) is parked.
   - Physical validation needs the hardware (RO-018) and a BLE-capable board.
-- **Milestone 5 (RO-015) is in progress:** PR 5.1 (#49) is merged (`a5a6336`); PR 5.2 is
-  Codex's independent review, which the owner starts with the plan's §6 prompt; PR 5.3 closes Sprint 1 after both.
+- **Milestone 5 (RO-015) is done** (2026-12-30, owner-directed): PR 5.1 (#49, `a5a6336`) and this closeout. PR 5.2,
+  Codex's independent review, was not run: the owner directed closing Sprint 1 on 2026-12-30 without it. It is the first Sprint 2 item.
 
 ## Blockers
 
 | Blocker | Blocks | Owner |
 |---|---|---|
 | The owner's iPhone checks are owed (merged without them, 2026-12-29): the redesign, the v1 → v2 upgrade, the Milestone 4 flow | Any phone-tested claim for Milestones 3–4 | Owner |
-| Codex's independent Sprint 1 review (RO-015 PR 5.2) not started | Sprint 1 closeout (PR 5.3) | Owner starts it |
+| Codex's independent Sprint 1 review not run (carried to Sprint 2; Codex starts it only from the Codex app, not from a GitHub comment) | An independent check of Sprint 1 | Owner starts it |
 | No real sensor data yet; the GY-521 / MPU-6050 is not physically verified (RO-018) | Any accuracy claim; detector tuning; physical validation of RO-029 | Owner (hardware) |
 | No BLE-capable board identified. The Uno R3 has no Bluetooth, and HC-05/HC-06/JDY-31 modules are Bluetooth Classic, which iPhone apps cannot use | A physical BLE link for RO-029 | Owner |
 | A BLE app needs a development build: a Mac with Xcode (free Apple ID), or EAS with a paid membership | Running RO-029's BLE adapter on the iPhone | Owner |
@@ -259,12 +259,12 @@ Assessed 2026-12-29 against `main` @ `a5a6336`.
 
 ## Next steps (priority order — details in `TASKS.md`)
 
-1. **Owner:** start Codex's independent Sprint 1 review (RO-015 PR 5.2) with the prompt in the plan's §6.
-2. **Claude Code, after 5.2 merges:** the Sprint 1 closeout (PR 5.3): RO-015 `done`, Sprint 1 closed.
-   **Owner, when convenient:** run the owed iPhone checks on `main` (Today / Record / History, a workout end to end,
+1. **Owner:** start Codex's independent Sprint 1 review from the Codex app with the prompt in the RO-015 plan's §6
+   (now a Sprint 2 item); Claude Code fixes its findings.
+2. **Owner, when convenient:** run the owed iPhone checks on `main` (Today / Record / History, a workout end to end,
    and the upgrade from a v1 install).
-4. **Owner:** decisions on the parked PRs #28 and #31, and on Codex's PR #38.
-5. **Owner, manual items this environment cannot do:**
+3. **Owner:** decisions on the parked PRs #28 and #31, and on Codex's PR #38.
+4. **Owner, manual items this environment cannot do:**
    - delete `claude/RO-012-integration-candidate`, the `claude/RO-022-preview-*` branches and, optionally, merged
      branches;
    - create the archive tag `archive/RO-019-api-loop-v1` on `af8acd9` (ADR 0005 §6);
@@ -296,3 +296,4 @@ Assessed 2026-12-29 against `main` @ `a5a6336`.
 | 2026-11-09 | Reflects `main` @ `3dbc051`: PRs #33, #34, #25, #26 and #27 merged on 2026-11-08 under the owner's standing merge authorization, with CI green on `main` after each. RO-025 done; RO-013 and RO-029 stay in progress; the RO-014 plan is merged with its decisions approved; ADR 0010 Accepted, ADR 0008 Proposed. Open-PR list, milestone, blockers and next steps refreshed | Claude Code (its own work) |
 | 2026-11-09 | Reflects `main` @ `96862d3`: PRs #39, #41 and #42 merged under the owner's standing merge authorization, with CI green on `main` after each. RO-008 done. PR #40 merged into PR #35's branch, and #35 refreshed against `main` (`715a2a5`, CI green). #37's second and last fix round came back clean at `fd1f674`. Re-verified on `96862d3` | Claude Code (RO-008, RO-029 and RO-013 status) |
 | 2026-12-29 | Reflects `main` @ `a5a6336`: PRs #29, #30, #35, #37, #45, #46, #47 and #49 merged at the owner's direction (2026-12-29) without the deferred iPhone checks, each pinned to a Codex-clean head, with CI green on `main` after each. RO-013, RO-014, RO-028, RO-030 and RO-031 done; PR #24 closed as superseded. The phone checks are recorded as not run. |
+| 2026-12-30 | Sprint 1 closed at the owner's direction: RO-015 done. Codex's independent review (plan PR 5.2) and the iPhone checks of Milestones 3–4 were not run and are carried to Sprint 2. |

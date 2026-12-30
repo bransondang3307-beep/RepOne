@@ -21,6 +21,8 @@ const SOURCE_DIRS = [
   'packages/workout-domain/test',
   'packages/sensor-protocol/src',
   'packages/sensor-protocol/test',
+  'packages/recordings/src',
+  'packages/recordings/test',
   'apps/mobile/app',
   'apps/mobile/src',
 ];
@@ -31,6 +33,7 @@ const PACKAGE_DEPS = {
   'rep-engine': ['sensor-contracts'],
   'workout-domain': ['sensor-contracts'],
   'sensor-protocol': ['sensor-contracts'],
+  recordings: ['sensor-contracts', 'sensor-protocol'],
 };
 /** Platform libraries that must never appear in packages/ or application services. */
 const PLATFORM_LIB = /^(react|react-native|react-dom|zustand|expo|expo-.*|@expo\/.*|.*sqlite.*|.*ble.*|.*bluetooth.*)(\/.*)?$/;

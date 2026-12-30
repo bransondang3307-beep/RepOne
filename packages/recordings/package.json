@@ -1,0 +1,26 @@
+{
+  "name": "@repone/recordings",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Session recordings and labels for offline work (RO-036): a recording manifest with provenance, a capture decoder over the wire codec, rep/pause label files, replay through the SensorSource contract, and synthetic labeled fixtures.",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "jest",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@repone/sensor-contracts": "*",
+    "@repone/sensor-protocol": "*"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.14",
+    "@types/node": "^22.10.0",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.4.15",
+    "typescript": "~6.0.3"
+  }
+}

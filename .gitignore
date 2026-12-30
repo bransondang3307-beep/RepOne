@@ -10,3 +10,6 @@ android/
 *.log
 .env*
 !.env.example
+
+# Session recordings (RO-036): movement data stays out of git unless the owner decides otherwise
+/recordings/

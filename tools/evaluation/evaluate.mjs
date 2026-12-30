@@ -56,13 +56,23 @@ async function evaluateStream({ manifest, decoded, labels, streamIndex }) {
   const rest = pauses.find((p) => p.endMs <= reference.startMs);
   if (!rest) return { stream: streamIndex, evaluable: false, reason: 'no labeled pause before the reference rep (needed for the gyro bias)' };
 
-  const calibration = engine.calibrateFromReferenceRep({
-    calibrationId: `${manifest.id}-s${streamIndex}-ref`,
-    restSamples: between(stream.samples, rest),
-    referenceRepSamples: between(stream.samples, reference),
-    provenance: manifest.origin === 'synthetic' ? 'synthetic' : 'user_reference_rep',
-    createdAtEpochMs: 0,
-  });
+  const restSamples = between(stream.samples, rest);
+  const referenceRepSamples = between(stream.samples, reference);
+  if (restSamples.length < 2) return { stream: streamIndex, evaluable: false, reason: 'the labeled pause holds too few samples to estimate the gyro bias' };
+  if (referenceRepSamples.length < 2) return { stream: streamIndex, evaluable: false, reason: 'the reference rep holds too few samples' };
+  let calibration;
+  try {
+    calibration = engine.calibrateFromReferenceRep({
+      calibrationId: `${manifest.id}-s${streamIndex}-ref`,
+      restSamples,
+      referenceRepSamples,
+      provenance: manifest.origin === 'synthetic' ? 'synthetic' : 'user_reference_rep',
+      createdAtEpochMs: 0,
+    });
+  } catch (error) {
+    // An unusable reference (e.g. no rotation in a translation trial) makes this stream unevaluable, not the run.
+    return { stream: streamIndex, evaluable: false, reason: `calibration failed: ${error.message}` };
+  }
 
   // Replay through the SensorSource contract, as the app would feed the detector.
   const detector = new engine.RotationalRepDetector(`${manifest.id}-s${streamIndex}`, calibration);
@@ -71,12 +81,22 @@ async function evaluateStream({ manifest, decoded, labels, streamIndex }) {
   source.subscribe((sample) => detections.push(...detector.push(sample)));
   await source.start();
 
-  // Not scored: the reference rep (it calibrated the detector) and anything in an excluded span.
-  const notScored = [reference, ...excluded];
-  const scoredLabels = reps
-    .filter((r) => r !== reference && !excluded.some((e) => r.startMs < e.endMs && r.endMs > e.startMs))
-    .map((r) => ({ startMs: r.startMs, endMs: r.endMs, classification: r.kind, amplitudeRad: null }));
-  const scoredDetections = detections.filter((d) => !inside(d.timestamp_ms, notScored.map((s) => ({ startMs: s.startMs, endMs: s.endMs + TOLERANCE_MS }))));
+  // Not scored: the reference rep (it calibrated the detector) and any rep touching an excluded span. Exclusion is
+  // applied to labels and detections alike (Codex review on PR #57): match every label first, with evaluateReps'
+  // greedy rule, then drop the unscored labels together with the detections matched to them, and any other
+  // detection inside an excluded span.
+  const toTruth = (r) => ({ startMs: r.startMs, endMs: r.endMs, classification: r.kind, amplitudeRad: null });
+  const unscored = new Set(reps.filter((r) => r === reference || excluded.some((e) => r.startMs < e.endMs && r.endMs > e.startMs)));
+  const claimed = new Set();
+  const dropped = new Set();
+  for (const r of reps) {
+    const k = detections.findIndex((d, i) => !claimed.has(i) && d.timestamp_ms >= r.startMs && d.timestamp_ms <= r.endMs + TOLERANCE_MS);
+    if (k === -1) continue;
+    claimed.add(k);
+    if (unscored.has(r)) dropped.add(k);
+  }
+  const scoredLabels = reps.filter((r) => !unscored.has(r)).map(toTruth);
+  const scoredDetections = detections.filter((d, i) => !dropped.has(i) && !(!claimed.has(i) && inside(d.timestamp_ms, excluded)));
   const result = engine.evaluateReps(scoredDetections, scoredLabels, TOLERANCE_MS);
 
   // The same greedy one-to-one matching as rep-engine's evaluateReps, to pair each matched label with its detection.

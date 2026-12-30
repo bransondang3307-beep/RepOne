@@ -59,6 +59,39 @@ test('an excluded span removes both its label and its detection from scoring', a
   assert.equal(s.falseNegatives, 0);
 });
 
+test('excluding only part of a rep drops that rep and its detection alike (no false positive)', async () => {
+  const dir = writeSyntheticRecording(join(work, 'partial-exclusion'), { seed: 7 });
+  const labels = labelsOf(dir);
+  const last = labels.reps.at(-1);
+  setLabels(dir, { ...labels, excluded: [{ stream: 0, startMs: last.startMs, endMs: last.startMs + 100 }] });
+  const s = only(await evaluateRecordings([dir]));
+  assert.equal(s.labeled.full + s.labeled.partial, 8);
+  assert.equal(s.falsePositives, 0);
+  assert.equal(s.precision, 1);
+});
+
+test('a reference rep with no rotation makes that stream not evaluable without aborting the run', async () => {
+  const { syntheticRecording } = await import(new URL('../../packages/recordings/src/index.ts', import.meta.url).href);
+  const flat = writeSyntheticRecording(join(work, 'flat-src'), { seed: 1 });
+  // Rebuild the directory's capture and labels from a script whose only "rep" has zero amplitude.
+  const s0 = syntheticRecording(
+    { segments: [{ kind: 'rest', durationMs: 1000 }, { kind: 'rep', durationMs: 2000, amplitudeRad: 0, label: 'full' }, { kind: 'rest', durationMs: 1000 }] },
+    { seed: 1 },
+  );
+  writeFileSync(join(flat, 'capture.txt'), s0.captureText);
+  const { createHash } = await import('node:crypto');
+  const sha = createHash('sha256').update(readFileSync(join(flat, 'capture.txt'))).digest('hex');
+  const manifest = JSON.parse(readFileSync(join(flat, 'manifest.json'), 'utf8'));
+  writeFileSync(join(flat, 'manifest.json'), JSON.stringify({ ...manifest, capture: { ...manifest.capture, sha256: sha } }));
+  setLabels(flat, { ...s0.labels, captureSha256: sha });
+  const good = writeSyntheticRecording(join(work, 'good'), { seed: 7 });
+  const report = await evaluateRecordings([flat, good]);
+  assert.equal(report.recordings[0].streams[0].evaluable, false);
+  assert.match(report.recordings[0].streams[0].reason, /calibration failed: Reference rep produced no measurable rotation/);
+  assert.equal(report.recordings[1].streams[0].evaluable, true);
+  assert.match(toMarkdown(report), /not evaluable/);
+});
+
 test('a stream with no pause before its first full rep is reported as not evaluable, not guessed', async () => {
   const dir = writeSyntheticRecording(join(work, 'nopause'), { seed: 7 });
   setLabels(dir, { ...labelsOf(dir), pauses: [] });

@@ -59,3 +59,21 @@ This checks:
   - `check` flags a manifest that claims otherwise, and refuses generated labels on a physical recording.
 - `synthetic` refuses to write into a directory that already holds a recording.
 - A synthetic recording is never evidence about the real sensor.
+
+## 5. Evaluate (RO-037)
+```
+npm run evaluate -- recordings/<id> [recordings/<id> ...] --md report.md --json report.json
+```
+- **What it does:** runs the shipped rep detector over each labeled stream, unchanged, and compares its output
+  with the labels.
+- **What it reports:**
+  - true positives, false positives and misses;
+  - precision and recall;
+  - full/partial agreement;
+  - timing error (detection time minus label end);
+  - the time of every false positive and every missed rep.
+- **Calibration:** each stream is calibrated from its first labeled pause and its first labeled full rep, as a user
+  would calibrate in the app. That rep is not scored.
+- **Grouping:** results are grouped by origin and motion. Physical and synthetic results are **never pooled**, and
+  a report with synthetic data says so at the top.
+- **What it does not do:** it measures only. Tuning the detector needs an ADR (`AGENTS.md` §5).

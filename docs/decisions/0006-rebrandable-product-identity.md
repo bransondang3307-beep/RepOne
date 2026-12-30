@@ -73,3 +73,16 @@ Core packages contain no user-facing branding; domain types and services already
 - a guard test that fails when user-facing source contains the product name outside the brand configuration.
 
 It is not started here. The draft H0 header is RO-016's concern (Decision 3).
+
+## Implementation note (RO-024, 2026-12-30)
+
+- The brand data is `apps/mobile/src/shared/brand.json`, read by `apps/mobile/src/shared/brand.ts` (typed, frozen,
+  exported from `src/shared/index.ts`) and by `apps/mobile/app.config.ts`. It is JSON, not a `.ts` module, because
+  Expo's config loader runs in plain Node and cannot import TypeScript modules. This is still one source, so
+  Decision 2 holds.
+- `app.json` was replaced by `app.config.ts`. `expo config --type public` returns the same values as before:
+  name, `slug` and `scheme` are unchanged.
+- The redesign (RO-030) dropped the home-screen title, so no UI string shows the product name today.
+- The guard (Decision 4) is `apps/mobile/src/shared/__tests__/brand.test.ts`. It scans `app/` and `src/`, outside
+  tests, and allows only `brand.json`, `@repone/` imports and `repone.db`. Its negative control checks that a
+  hardcoded name is caught.

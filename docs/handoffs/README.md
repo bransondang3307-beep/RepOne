@@ -23,6 +23,7 @@ re-reading the whole conversation. Process: `AGENTS.md` §3 step 6.
 
 | Date | Agent | Task | File |
 |---|---|---|---|
+| 2026-12-30 | Claude Code | RO-024: brand configuration (`brand.json`/`brand.ts`), `app.config.ts`, hardcoded-name guard | [2026-12-30-claude-RO-024.md](2026-12-30-claude-RO-024.md) |
 | 2026-12-30 | Claude Code | RO-015: Sprint 1 closeout (owner-directed); Codex's independent review and iPhone checks carried to Sprint 2 | [2026-12-30-claude-RO-015-sprint-1-closeout.md](2026-12-30-claude-RO-015-sprint-1-closeout.md) |
 | 2026-12-29 | Claude Code | RO-013 / RO-014: Milestone 3 and 4 closeout status after the owner-directed merges (no iPhone checks run) | [2026-12-29-claude-RO-014-m3-m4-closeout.md](2026-12-29-claude-RO-014-m3-m4-closeout.md) |
 | 2026-11-10 | Claude Code | RO-015 PR 5.1: docs sync and the Sprint 1 summary (draft, on the Milestone 4 stack) | [2026-11-10-claude-RO-015-pr1-docs-sprint-1.md](2026-11-10-claude-RO-015-pr1-docs-sprint-1.md) |

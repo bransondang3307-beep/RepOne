@@ -59,6 +59,9 @@ export function createRecording({ capture, out, id, origin = 'physical', motion,
   const bytes = readFileSync(capture);
   const decoded = rec.decodeCaptureText(bytes.toString('utf8'), sourceIdFor(id ?? 'rec'));
   if (decoded.streams.length === 0) throw new Error(`${capture} has no sample stream: is it a capture of the IMU firmware at 115200 baud?`);
+  if (decoded.looksSynthetic && origin !== 'synthetic') {
+    throw new Error(`${capture} is a synthetic capture (generator header or device serial): it cannot be filed as ${origin} data`);
+  }
   const dir = resolve(out);
   const recordingId = id ?? basename(dir);
   if (existsSync(join(dir, 'manifest.json'))) throw new Error(`${dir} already holds a recording; refusing to overwrite it`);
@@ -102,6 +105,7 @@ export function checkRecording(dir) {
   if (hash !== manifest.capture.sha256) problems.push(`capture: SHA-256 ${hash} does not match the manifest: the file changed after it was recorded`);
   const decoded = rec.decodeCaptureText(bytes.toString('utf8'), sourceIdFor(manifest.id));
   if (decoded.streams.length === 0) problems.push('capture: no sample stream');
+  if (decoded.looksSynthetic && manifest.origin !== 'synthetic') problems.push(`capture: carries the synthetic generator's marks, but the manifest says origin "${manifest.origin}"`);
   let labels = null;
   const labelsFile = join(dir, 'labels.json');
   if (existsSync(labelsFile)) {
@@ -128,6 +132,10 @@ export function toCsv(decoded, stream = 0) {
 /** Write a SYNTHETIC labeled recording (the labelled set script) for tests and dry runs. */
 export function writeSyntheticRecording(out, { seed = 7, dropProbability = 0, motion = 'rotation' } = {}) {
   const dir = resolve(out);
+  // Never overwrite: the target may be a physical session (Codex review on PR #56).
+  for (const file of ['manifest.json', 'capture.txt', 'labels.json']) {
+    if (existsSync(join(dir, file))) throw new Error(`${join(dir, file)} exists; refusing to overwrite a recording with a synthetic one`);
+  }
   const s = rec.syntheticRecording(contracts.LABELLED_SET_SCRIPT, { seed, gyroNoiseRadS: 0.01, accelNoiseMS2: 0.05, dropProbability });
   mkdirSync(dir, { recursive: true });
   const captureFile = join(dir, 'capture.txt');

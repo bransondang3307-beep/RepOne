@@ -54,5 +54,8 @@ This checks:
 ## Synthetic recordings
 `npm run recording -- synthetic <dir>` writes a **synthetic** labeled recording for tests and dry runs.
 - Its manifest says `origin: "synthetic"`, and its labels say `method: "generated"`.
-- `check` refuses generated labels on a physical recording.
+- Every synthetic capture carries a header line and a fixed device serial.
+  - `create` refuses to file such a capture as physical.
+  - `check` flags a manifest that claims otherwise, and refuses generated labels on a physical recording.
+- `synthetic` refuses to write into a directory that already holds a recording.
 - A synthetic recording is never evidence about the real sensor.

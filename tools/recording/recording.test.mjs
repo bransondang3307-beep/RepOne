@@ -26,9 +26,19 @@ test('a synthetic recording checks clean, with generated labels and origin synth
   assert.equal(result.labels.reps.length, 10);
 });
 
+/** A capture without the generator's marks, standing in for a physical one (still synthetic motion underneath). */
+function unmarkedCapture(name) {
+  const text = readFileSync(join(writeSyntheticRecording(join(work, `${name}-src`)), 'capture.txt'), 'utf8')
+    .split('\n')
+    .filter((l) => !l.startsWith('#') && !l.startsWith('I '))
+    .join('\n');
+  const file = join(work, `${name}.txt`);
+  writeFileSync(file, text);
+  return file;
+}
+
 test('create bundles a capture unchanged, as physical, with an empty labels template', () => {
-  const syn = writeSyntheticRecording(join(work, 'src'), { seed: 3 });
-  const capture = join(syn, 'capture.txt');
+  const capture = unmarkedCapture('plain');
   const { dir, manifest } = createRecording({
     capture,
     out: join(work, 'phys'),
@@ -51,7 +61,7 @@ test('create refuses a file with no sample stream, an invalid manifest, and over
   const junk = join(work, 'junk.txt');
   writeFileSync(junk, 'hello\nworld\n');
   assert.throws(() => createRecording({ capture: junk, out: join(work, 'j'), motion: 'rotation', rig: 'x', protocol: 'y' }), /no sample stream/);
-  const capture = join(writeSyntheticRecording(join(work, 'src2')), 'capture.txt');
+  const capture = unmarkedCapture('src2');
   assert.throws(() => createRecording({ capture, out: join(work, 'k'), motion: 'squat', rig: 'x', protocol: 'y' }), /rig.motion/);
   createRecording({ capture, out: join(work, 'once'), motion: 'translation', rig: 'slide', protocol: 'p' });
   assert.throws(() => createRecording({ capture, out: join(work, 'once'), motion: 'translation', rig: 'slide', protocol: 'p' }), /refusing to overwrite/);
@@ -93,4 +103,28 @@ test('the command line: synthetic, check ok, check failure exit code, usage', ()
   assert.equal(bad.status, 1);
   assert.match(bad.stderr, /does not match the manifest/);
   assert.equal(runCli().status, 2);
+});
+
+test('a synthetic capture cannot be filed as physical: create refuses it, check flags a forged manifest', () => {
+  const syn = writeSyntheticRecording(join(work, 'fixture'));
+  const capture = join(syn, 'capture.txt');
+  assert.throws(() => createRecording({ capture, out: join(work, 'laundered'), motion: 'rotation', rig: 'x', protocol: 'y' }), /synthetic capture/);
+  // Device serial alone is enough: strip the header line and try again.
+  const noHeader = join(work, 'no-header.txt');
+  writeFileSync(noHeader, readFileSync(capture, 'utf8').split('\n').filter((l) => !l.startsWith('#')).join('\n'));
+  assert.throws(() => createRecording({ capture: noHeader, out: join(work, 'laundered2'), motion: 'rotation', rig: 'x', protocol: 'y' }), /synthetic capture/);
+  // A hand-edited manifest claiming physical origin is caught by check.
+  const manifest = JSON.parse(readFileSync(join(syn, 'manifest.json'), 'utf8'));
+  writeFileSync(join(syn, 'labels.json'), JSON.stringify({ ...JSON.parse(readFileSync(join(syn, 'labels.json'), 'utf8')), method: 'manual' }));
+  writeFileSync(join(syn, 'manifest.json'), JSON.stringify({ ...manifest, origin: 'physical' }));
+  assert.match(checkRecording(syn).problems.join('\n'), /synthetic generator's marks, but the manifest says origin "physical"/);
+});
+
+test('synthetic refuses to overwrite an existing recording and leaves its files unchanged', () => {
+  const { dir } = createRecording({ capture: unmarkedCapture('keep'), out: join(work, 'session'), motion: 'rotation', rig: 'x', protocol: 'y' });
+  const before = ['manifest.json', 'capture.txt', 'labels.json'].map((f) => readFileSync(join(dir, f), 'utf8'));
+  assert.throws(() => writeSyntheticRecording(dir), /refusing to overwrite/);
+  assert.equal(runCli('synthetic', dir).status, 1);
+  assert.deepEqual(['manifest.json', 'capture.txt', 'labels.json'].map((f) => readFileSync(join(dir, f), 'utf8')), before);
+  assert.deepEqual(checkRecording(dir).problems, []);
 });

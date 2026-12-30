@@ -65,6 +65,7 @@ describe('synthetic recording → decode (SYNTHETIC data)', () => {
     expect(decoded.streams).toHaveLength(1);
     expect(decoded.deviceInfo?.nominalRateHz).toBe(100);
     expect(decoded.samplesLost).toBe(0);
+    expect(decoded.looksSynthetic).toBe(true);
   });
 
   it('keeps device time with the boot offset and 10 ms spacing', () => {
@@ -119,6 +120,11 @@ describe('capture decoding of real-world text', () => {
     const d = decodeCaptureText(lines.join('\n'), sourceIdFor);
     expect(d.invalidLines).toHaveLength(1);
     expect(d.deviceErrors).toEqual([{ line: lines.length, status: 2, text: 'IMU not responding' }]);
+  });
+
+  it('a capture without the generator marks does not look synthetic', () => {
+    const plain = rec.captureText.split('\n').filter((l) => !l.startsWith('#') && !l.startsWith('I ')).join('\n');
+    expect(decodeCaptureText(plain, sourceIdFor).looksSynthetic).toBe(false);
   });
 
   it('a stream restart is a new stream with its own clock', () => {

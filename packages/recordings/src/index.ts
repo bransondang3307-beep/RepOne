@@ -20,4 +20,10 @@ export {
   type RepKind,
 } from './labels';
 export { createRecordingReplay, type RecordingReplayOptions } from './replay';
-export { syntheticRecording, type SyntheticRecording, type SyntheticRecordingOptions } from './synthetic';
+export {
+  SYNTHETIC_CAPTURE_HEADER,
+  SYNTHETIC_DEVICE_SERIAL,
+  syntheticRecording,
+  type SyntheticRecording,
+  type SyntheticRecordingOptions,
+} from './synthetic';
